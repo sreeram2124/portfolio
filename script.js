@@ -153,6 +153,9 @@ function playEntrance() {
   enterTimer = window.setTimeout(() => app.classList.remove("page-entering"), 1500);
 }
 function renderPage(page) {
+  window.clearTimeout(minimizeTimer);
+  minimizeTimer = 0;
+  experienceQuery = "";
   stopHeroRoleAnimation();
   window.scrollTo(0, 0);
   app.innerHTML = sourceTemplate(page);
@@ -179,6 +182,8 @@ function renderPage(page) {
 function render(page = activePage()) {
   if (renderTimer) window.clearTimeout(renderTimer);
   if (page === "calendar" && app.dataset.page === page && !app.classList.contains("is-minimized") && !app.classList.contains("page-minimizing")) {
+    renderTimer = 0;
+    app.classList.remove("page-exiting");
     updateNav(page);
     return;
   }
@@ -278,6 +283,12 @@ function renderProjects() {
 }
 function filteredProjects(query) {
   return projects.filter(project => (projectFilter === "All" || project.category === projectFilter) && (project.title + " " + project.description + " " + project.stack.join(" ")).toLowerCase().includes(query.toLowerCase()));
+}
+function showProjectCards(query) {
+  const cards = $(".project-cards");
+  if (!cards) return;
+  cards.innerHTML = filteredProjects(query).map(projectCard).join("") || '<p class="empty-skills">No matching projects</p>';
+  stagger(cards);
 }
 function projectCard(project) {
   const index = projects.indexOf(project);
@@ -425,8 +436,9 @@ function applyTextSize(animate = false) {
   if (animate) window.setTimeout(() => document.body.classList.remove("text-size-transition"), 360);
 }
 function observeTextSizeTargets() {
-  const observer = new MutationObserver(() => {
-    if (textScaleFrame) return;
+  const observer = new MutationObserver(records => {
+    // The typing effect changes text many times a second and never needs rescaling.
+    if (textScaleFrame || records.every(record => record.target.id === "hero-role-text")) return;
     textScaleFrame = requestAnimationFrame(() => { textScaleFrame = 0; applyTextSize(); });
   });
   observer.observe(document.body, {childList:true, subtree:true});
@@ -567,6 +579,10 @@ document.addEventListener("click", event => {
     app.removeAttribute("aria-hidden");
     $$('.dock-link').forEach(link => link.classList.remove("is-minimized"));
   }
+  if (!event.target.closest("#mobile-menu") && (pageLink || !event.target.closest("#mobile-links"))) {
+    $("#mobile-links").classList.remove("open");
+    $("#mobile-menu").setAttribute("aria-expanded", "false");
+  }
   const windowControl = event.target.closest("[data-window-action]");
   if (windowControl) {
     const action = windowControl.dataset.windowAction;
@@ -598,7 +614,7 @@ document.addEventListener("click", event => {
     return;
   }
   const filter = event.target.closest("[data-project-filter]");
-  if (filter && activePage() === "projects") { projectFilter = filter.dataset.projectFilter; renderProjects(); return; }
+  if (filter && activePage() === "projects") { const query = $("#project-search").value; projectFilter = filter.dataset.projectFilter; renderProjects(); $("#project-search").value = query; showProjectCards(query); return; }
   const skillCategory = event.target.closest("[data-filter]");
   if (skillCategory && activePage() === "skills") { skillFilter = skillCategory.dataset.filter; skillPage = 0; skillPageDirection = 0; renderSkills($("#skill-search").value, true); return; }
   const skillPageButton = event.target.closest("[data-skill-page]");
@@ -629,7 +645,7 @@ document.addEventListener("click", event => {
 document.addEventListener("input", event => {
   if (event.target.id === "skill-search") { skillPage = 0; skillPageDirection = 0; renderSkills(event.target.value, true); const search = $("#skill-search"); if (search) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); } }
   if (event.target.id === "experience-search") { experienceQuery = event.target.value; selectedExperience = 0; renderExperience(); const search = $("#experience-search"); if (search) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); } }
-  if (event.target.id === "project-search") { const grid = $("#project-grid-view"); const cards = $(".project-cards", grid); if (cards) cards.innerHTML = filteredProjects(event.target.value).map(projectCard).join(""); const search = $("#project-search"); if (search) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); } }
+  if (event.target.id === "project-search") { showProjectCards(event.target.value); const search = $("#project-search"); if (search) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); } }
 });
 // Drag a window by its title bar, keeping part of it within reach.
 document.addEventListener("pointerdown", event => {

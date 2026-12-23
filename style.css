@@ -648,9 +648,9 @@ body.text-size-transition *{transition:font-size .3s ease!important}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 /* explorer folds like a drawer */
 @media(min-width:768px){
-  .explorer-pane{transition:width .4s var(--ease-page),opacity .3s}
+  .explorer-pane{transition:width .4s var(--ease-page),opacity .3s,visibility .4s}
   .explorer-pane>*{min-width:180px}
-  .project-window:not(.explorer-open) .explorer-pane{width:0;opacity:0;overflow:hidden}
+  .project-window:not(.explorer-open) .explorer-pane{width:0;opacity:0;overflow:hidden;visibility:hidden}
 }
 /* draggable title bars */
 .project-titlebar,.calendar-titlebar{cursor:move;user-select:none;touch-action:none}

@@ -54,29 +54,25 @@ const projectIcons = ["candy","thermometer","flame","building-2","credit-card","
 projects.forEach((project, index) => { project.icon = projectIcons[index]; });
 
 // Solid white glyphs for the skill tiles. Anything not listed here uses a Lucide icon.
-const skillGlyphs = {
-  react: '<svg viewBox="-11.5 -10.23174 23 20.46348" fill="none" stroke="currentColor"><circle r="2.05" fill="currentColor"/><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></svg>',
-  html: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>',
-  css: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm17.09 4.413L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531l-.232-2.718 10.059.003.23-2.622z"/></svg>',
-  javascript: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.045-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.451-.466-.705-.78-.99-.84-.796-1.92-1.14-3.555-1.035-1.65.105-2.85.75-3.405 1.89-.585 1.14-.39 2.445.255 3.3.69 1.08 1.98 1.59 3.975 2.31 1.005.36 1.92.765 2.13 1.56.15.54.075 1.126-.465 1.635-.555.51-1.425.585-2.175.39-.9-.24-1.515-.93-1.89-1.5-.885.51-.885.51-1.785.975.105.21.36.66.6 1.005 1.02 1.485 2.58 2.01 4.755 1.8 1.815-.165 2.985-1.065 3.54-2.22.585-1.14.435-2.52-.18-3.495zm-9.405-1.455c-.06-.375-.12-.631-.135-.705-.225-.81-.81-1.32-1.74-1.23-.765.03-1.245.42-1.425.99-.18.57-.045 1.2.375 1.68.42.495 1.185.81 2.325 1.29l.6-.03z"/></svg>',
-  python: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.924 0C8.957 0 7.189.13 5.823.375c-2.049.367-2.45 1.12-2.45 2.45v2.45h4.9v.816H1.375C.616 6.091 0 6.707 0 7.466v4.9c0 .76.616 1.375 1.375 1.375h1.633v2.45c0 1.33.401 2.083 2.45 2.45 1.366.245 3.134.375 6.1.375 2.967 0 4.735-.13 6.1-.375 2.049-.367 2.45-1.12 2.45-2.45v-2.45h-4.9v-.816h6.942c.76 0 1.375-.616 1.375-1.375v-4.9c0-.76-.616-1.375-1.375-1.375h-1.633v-2.45c0-1.33-.401-2.083-2.45-2.45C16.69.13 14.922 0 11.955 0h-.031zm-3.267 1.633c.45 0 .816.366.816.817 0 .45-.366.816-.816.816a.817.817 0 0 1-.817-.816c0-.451.366-.817.817-.817zm6.534 18.284c.45 0 .816.366.816.816 0 .45-.366.817-.816.817a.817.817 0 0 1-.817-.817c0-.45.366-.816.817-.816z"/></svg>',
-  java: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 13.5c0 1.5 1.5 2.5 3.5 3.5s4.5 1.5 6.5 1.5c2.5 0 4.5-.5 6-1.5s2.5-2 2.5-3.5c0-1.5-1-2.5-2.5-3.5s-4-1.5-6-1.5c-2.5 0-4.5.5-6 1.5s-2.5 2-2.5 3.5zm10.5-12c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zM4 19.5c0 1 1 2 2.5 2.5s3.5 1 5.5 1 4-.5 5.5-1 2.5-1.5 2.5-2.5c0-1-1-2-2.5-2.5s-3.5-1-5.5-1-4 .5-5.5 1-2.5 1.5-2.5 2.5z"/></svg>',
-  tensorflow: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L1.41 3.78l1.62 14.04L12 24l8.97-6.18 1.62-14.04L12 0zm0 3.24l7.29 2.61-1.35 11.61L12 21.06l-5.94-3.6-1.35-11.61L12 3.24zm-1.5 4.5h3v1.5h-3v-1.5zm0 3h3v6h-3v-6z"/></svg>',
-  postgresql: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>',
-  mongodb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.193 9.555c-1.134-4.589-3.694-8.415-4.933-9.555-.126-.118-.314-.118-.44 0-1.239 1.14-3.799 4.966-4.933 9.555-1.07 4.326.126 8.722 3.033 11.238v2.112c0 .597.484 1.08 1.08 1.08h1.64c.597 0 1.08-.484 1.08-1.08v-2.112c2.907-2.516 4.103-6.912 3.033-11.238z"/></svg>'
-};
 const skillItems = [
-  ["Python","languages","python","linear-gradient(to bottom right,#306998,#ffe873)"],["Java","languages","java","#007396"],["SQL","languages","database","#336791"],["JavaScript","languages","javascript","#f7df1e"],
-  ["Power BI","data","chart-column","#e8a90c"],["DAX","data","square-function","#20232a"],["Excel","data","table","#217346"],["Tableau","data","chart-line","#e97627"],
-  ["Pandas","data","grid-3x3","#150458"],["NumPy","data","box","#4d77cf"],["Data Visualization","data","chart-column","#11557c"],["Statistics","data","sigma","#7952b3"],
-  ["Business Analysis","data","briefcase","#0081cb"],["KPI Tracking","data","gauge","#10a37f"],["Forecasting","data","trending-up","#ff4b4b"],["Data Cleaning","data","eraser","#dea584"],
-  ["Machine Learning","ai","tensorflow","linear-gradient(to bottom right,#ff6f00,#ffa000)"],["Deep Learning","ai","cpu","#e25a1c"],["Computer Vision","ai","scan-eye","#00add8"],["Feature Engineering","ai","settings","#dd0031"],
-  ["ETL Pipelines","backend","workflow","#ff6d5a"],["Data Modeling","backend","layers","#0f172a"],["JDBC","backend","java","#007396"],["Collections","backend","blocks","#3178c6"],
-  ["PostgreSQL","backend","postgresql","#336791"],["MySQL","backend","database","#00758f"],["MongoDB","backend","mongodb","#47a248"],["AWS","tools","cloud","#232f3e"],
-  ["OCI","tools","cloud","#c74634"],["Git","tools","git-branch","#f05032"],["GitHub","tools","github","#24292e"],["Linux","tools","terminal","#000"],
-  ["Power Query","tools","grid-3x3","#217346"],["Requirements Gathering","tools","clipboard-check","#7952b3"],["Data Integration","backend","zap","#0db7ed"],["HTML","frontend","html","#e34f26"],
-  ["CSS","frontend","css","#1572b6"],["React","frontend","react","#20232a"],["Responsive Design","frontend","smartphone","#0081cb"],["UI Development","frontend","palette","#7952b3"]
-].map(([name, category, glyph, background]) => ({name, category, glyph, background}));
+  // [name, category, logo in assets/skills]
+  // Broad skills with no logo of their own show a well-known tool for that work.
+  ["Python","languages","python"],["Java","languages","java"],["SQL","languages","sql"],["JavaScript","languages","javascript"],
+  ["Power BI","data","powerbi"],["DAX","data","powerbi"],["Excel","data","excel"],["Tableau","data","tableau"],
+  ["Pandas","data","pandas"],["NumPy","data","numpy"],["Data Visualization","data","matplotlib"],["Statistics","data","scipy"],
+  ["Business Analysis","data","confluence"],["KPI Tracking","data","google-analytics"],["Forecasting","data","plotly"],["Data Cleaning","data","jupyter"],
+  ["Machine Learning","ai","scikitlearn"],["Deep Learning","ai","tensorflow"],["Computer Vision","ai","opencv"],["Feature Engineering","ai","anaconda"],
+  ["ETL Pipelines","backend","airflow"],["Data Modeling","backend","dbt"],["JDBC","backend","java"],["Collections","backend","java"],
+  ["PostgreSQL","backend","postgresql"],["MySQL","backend","mysql"],["MongoDB","backend","mongodb"],["AWS","tools","aws"],
+  ["OCI","tools","oracle"],["Git","tools","git"],["GitHub","tools","github"],["Linux","tools","linux"],
+  ["Power Query","tools","excel"],["Requirements Gathering","tools","jira"],["Data Integration","backend","kafka"],["HTML","frontend","html5"],
+  ["CSS","frontend","css3"],["React","frontend","react"],["Responsive Design","frontend","bootstrap"],["UI Development","frontend","figma"]
+].map(([name, category, logo]) => ({name, category, logo}));
+// Logos with dark artwork have a second "-dark" file that is shown on dark tiles.
+const darkLogos = new Set(["aws","css3","github","html5","jupyter","kafka","mysql","pandas","scikitlearn","scipy"]);
+const skillLogo = logo => darkLogos.has(logo)
+  ? '<img class="on-light" src="assets/skills/' + logo + '.svg" alt=""><img class="on-dark" src="assets/skills/' + logo + '-dark.svg" alt="">'
+  : '<img src="assets/skills/' + logo + '.svg" alt="">';
 
 const experienceData = {
   work: [
@@ -301,7 +297,7 @@ function renderSkills(query = "", animate = false) {
   grid.dataset.motion = skillPageDirection === 0 ? "filter" : skillPageDirection < 0 ? "previous" : "next";
   const swap = () => {
     grid.classList.remove("is-leaving");
-    grid.innerHTML = items.slice(skillPage * perPage, (skillPage + 1) * perPage).map(skill => '<div class="skill-icon-card" title="' + escapeHTML(skill.name) + '"><span class="skill-app-icon" style="background:' + skill.background + '">' + (skillGlyphs[skill.glyph] || icon(skill.glyph, 30, skill.glyph === "github" ? "fill" : "")) + '</span><span class="skill-name">' + escapeHTML(skill.name) + '</span></div>').join("") || '<p class="empty-skills">No matching skills</p>';
+    grid.innerHTML = items.slice(skillPage * perPage, (skillPage + 1) * perPage).map(skill => '<div class="skill-icon-card" title="' + escapeHTML(skill.name) + '"><span class="skill-app-icon">' + skillLogo(skill.logo) + '</span><span class="skill-name">' + escapeHTML(skill.name) + '</span></div>').join("") || '<p class="empty-skills">No matching skills</p>';
     stagger(grid);
     if (!animate) return;
     void grid.offsetWidth;

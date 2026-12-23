@@ -2,152 +2,244 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#15122b">
   <meta name="description" content="M Sreeram Reddy — Data Engineer in Bengaluru, India.">
   <title>M Sreeram Reddy — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261103cc">
-  <script defer src="script.js?v=20261103cc"></script>
+  <link rel="preload" as="image" href="assets/wallpapers/abstract-dark.jpg">
+  <link rel="stylesheet" href="style.css?v=20261223a">
+  <script defer src="script.js?v=20261223a"></script>
 </head>
 <body>
-  <div class="wallpaper" id="desktop-wallpaper" aria-hidden="true"><div class="wallpaper-orb orb-a"></div><div class="wallpaper-orb orb-b"></div><div class="wallpaper-orb orb-c"></div><div class="wallpaper-noise"></div></div>
+  <!-- Icons: Lucide v0.544.0 (ISC License, https://lucide.dev) -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><path d="M 22 14 L 22 10"/><rect x="2" y="6" width="16" height="12" rx="2"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-candy" viewBox="0 0 24 24"><path d="M10 7v10.9"/><path d="M14 6.1V17"/><path d="M16 7V3a1 1 0 0 1 1.707-.707 2.5 2.5 0 0 0 2.152.717 1 1 0 0 1 1.131 1.131 2.5 2.5 0 0 0 .717 2.152A1 1 0 0 1 21 8h-4"/><path d="M16.536 7.465a5 5 0 0 0-7.072 0l-2 2a5 5 0 0 0 0 7.07 5 5 0 0 0 7.072 0l2-2a5 5 0 0 0 0-7.07"/><path d="M8 17v4a1 1 0 0 1-1.707.707 2.5 2.5 0 0 0-2.152-.717 1 1 0 0 1-1.131-1.131 2.5 2.5 0 0 0-.717-2.152A1 1 0 0 1 3 16h4"/></symbol>
+    <symbol id="i-cat" viewBox="0 0 24 24"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></symbol>
+    <symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-circle-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></symbol>
+    <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+    <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/></symbol>
+    <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-file-chart-column" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 18v-1"/><path d="M12 18v-6"/><path d="M16 18v-3"/></symbol>
+    <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/></symbol>
+    <symbol id="i-file-json" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"/><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M15 2a2 2 0 0 1 1.414.586l4 4A2 2 0 0 1 21 8v7a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M15 2v4a2 2 0 0 0 2 2h4"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+    <symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-scan-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></symbol>
+    <symbol id="i-scan-face" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+    <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-square-function" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M9 17c2 0 2.8-1 2.8-2.8V10c0-2 1-3.3 3.2-3"/><path d="M9 11.2h5.7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
+    <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+    <symbol id="i-train-front" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  </svg>
+  <div class="wallpaper" id="desktop-wallpaper" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="M Sreeram Reddy home"><span class="brand-icon" aria-hidden="true">M</span><span>M Sreeram Reddy</span></a>
-    <nav class="top-nav" aria-label="Portfolio pages">
-      <a href="#home" data-page="home">Home</a><a href="#projects" data-page="projects">Projects</a><a href="#skills" data-page="skills">Skills</a><a href="#experience" data-page="experience">Experience</a><a href="#calendar" data-page="calendar">Calendar</a><a href="#contact" data-page="contact">Contact</a>
-    </nav>
-    <div class="system-tray" aria-label="System status">
-      <span class="tray-icon" aria-label="App launcher"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="5" height="5" rx="1"/><rect x="15" y="4" width="5" height="5" rx="1"/><rect x="4" y="15" width="5" height="5" rx="1"/><rect x="15" y="15" width="5" height="5" rx="1"/></svg></span>
-      <span class="tray-icon" aria-label="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></span>
-      <span id="system-date">Mon, Nov 2 · 12:00 PM IST</span>
-      <span class="tray-icon" aria-label="Wi-Fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a11 11 0 0 1 14 0M8 12a6.5 6.5 0 0 1 8 0M11 15a2.1 2.1 0 0 1 2 0M12 19h.01"/></svg></span>
-      <span class="tray-icon" aria-label="Battery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="17" height="10" rx="2"/><path d="M22 10v4M6 10h10v4H6z"/></svg></span>
-      <span class="tray-icon" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg></span>
+    <div class="topbar-left">
+      <a class="brand" href="#home" aria-label="M Sreeram Reddy home"><span class="brand-badge" aria-hidden="true">SR</span><svg class="i brand-icon fill" width="16" height="16" aria-hidden="true"><use href="#i-smartphone"/></svg><span class="brand-name">M Sreeram Reddy</span></a>
+      <nav class="top-nav" aria-label="Portfolio pages">
+        <a href="#home" data-page="home">Home</a><a href="#projects" data-page="projects">Projects</a><a href="#skills" data-page="skills">Skills</a><a href="#experience" data-page="experience">Experience</a><a href="#calendar" data-page="calendar">Calendar</a><a href="#contact" data-page="contact">Contact</a>
+      </nav>
     </div>
-    <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button>
+    <span class="mobile-brand" aria-hidden="true">M Sreeram</span>
+    <div class="system-tray">
+      <a class="tray-button" href="#skills" aria-label="Open skills" title="Skills"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-layout-grid"/></svg></a>
+      <a class="tray-button" href="#calendar" aria-label="Open calendar" title="Calendar"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-calendar"/></svg></a>
+      <span class="tray-clock"><span id="system-date"></span><span id="system-time"></span></span>
+      <span class="tray-status" aria-hidden="true"><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-wifi"/></svg><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-battery"/></svg><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-search"/></svg></span>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-links"><svg class="i menu-open" width="20" height="20" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i menu-close" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
   </header>
-  <div class="mobile-links" id="mobile-links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#calendar">Calendar</a><a href="#contact">Contact</a><a href="#settings">Settings</a></div>
+  <nav class="mobile-links" id="mobile-links" aria-label="Mobile navigation"><a href="#home" data-page="home">Home</a><a href="#projects" data-page="projects">Projects</a><a href="#skills" data-page="skills">Skills</a><a href="#experience" data-page="experience">Experience</a><a href="#calendar" data-page="calendar">Calendar</a><a href="#contact" data-page="contact">Contact</a></nav>
 
   <aside class="side-rail" aria-label="Quick tools">
-    <a href="#projects" data-page="projects" class="rail-link active" aria-label="Projects" title="Projects"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h7l2 2H21v9.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 19.3z"/><path d="M3 7V5.7A1.7 1.7 0 0 1 4.7 4h4.8l2 2H19a2 2 0 0 1 2 2"/></svg></span></a>
-    <a href="#skills" data-page="skills" class="rail-link" aria-label="Skills" title="Skills"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9.2A1.9 1.9 0 0 0 6.7 21h10.6a1.9 1.9 0 0 0 1.7-2.8L14 9V3M8 15h8"/></svg></span></a>
-    <a href="#experience" data-page="experience" class="rail-link" aria-label="Experience" title="Experience"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7"/></svg></span></a>
-    <a href="#contact" data-page="contact" class="rail-link" aria-label="Contact" title="Contact"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4M4 20l4.2-1 10.5-10.5a2.1 2.1 0 0 0-3-3L5.2 16zM13 7l4 4"/></svg></span></a>
+    <a href="#projects" class="rail-link rail-main" aria-label="Projects"><svg class="i fill" width="20" height="20" aria-hidden="true"><use href="#i-folder"/></svg><span class="tip">Projects</span></a>
+    <a href="#skills" class="rail-link" aria-label="Skills"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-flask-conical"/></svg><span class="tip">Skills</span></a>
+    <a href="#experience" class="rail-link" aria-label="Experience"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-file-text"/></svg><span class="tip">Experience</span></a>
+    <a href="#contact" class="rail-link" aria-label="Contact"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-pen-line"/></svg><span class="tip">Contact</span></a>
   </aside>
 
   <main id="app" class="app-view" tabindex="-1"></main>
 
   <nav class="dock" aria-label="Portfolio dock">
-    <a href="#home" data-page="home" class="dock-link dock-home active" title="Home"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg></span><small>Home</small></a>
-    <a href="#calendar" data-page="calendar" class="dock-link dock-calendar" title="Calendar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span><small>Calendar</small></a>
-    <a href="#projects" data-page="projects" class="dock-link" title="Projects"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14.5 4l-5 16"/></svg></span><small>Projects</small></a>
-    <a href="#skills" data-page="skills" class="dock-link" title="Skills"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><small>Skills</small></a>
-    <a href="#experience" data-page="experience" class="dock-link" title="Experience"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6v20h12V8zM14 2v6h6M9 13h6M9 17h6"/></svg></span><small>Experience</small></a>
-    <a href="#contact" data-page="contact" class="dock-link" title="Contact"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><small>Contact</small></a>
-    <a href="#settings" data-page="settings" class="dock-link" title="Settings"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8.1 8.1 0 0 1-1.6.9l-.3 1.8h-3l-.3-1.8a8.1 8.1 0 0 1-1.6-.9l-1.7.7-1.5-2.6 1.4-1.1a7.4 7.4 0 0 1 0-1.9l-1.4-1.1 1.5-2.6 1.7.7a8.1 8.1 0 0 1 1.6-.9l.3-1.8h3l.3 1.8a8.1 8.1 0 0 1 1.6.9l1.7-.7 1.5 2.6-1.4 1.1a7.4 7.4 0 0 1 0 1.9Z"/></svg></span><small>Settings</small></a>
+    <a href="#home" data-page="home" class="dock-link dock-home" aria-label="Home"><svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-house"/></svg><span class="tip">Home</span></a>
+    <a href="#calendar" data-page="calendar" class="dock-link dock-calendar" aria-label="Calendar"><svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-calendar"/></svg><span class="tip">Calendar</span></a>
+    <a href="#projects" data-page="projects" class="dock-link" aria-label="Projects"><svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-code"/></svg><span class="tip">Projects</span></a>
+    <a href="#skills" data-page="skills" class="dock-link" aria-label="Skills"><svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="tip">Skills</span></a>
+    <a href="#experience" data-page="experience" class="dock-link" aria-label="Experience"><svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-file-text"/></svg><span class="tip">Experience</span></a>
+    <a href="#contact" data-page="contact" class="dock-link" aria-label="Contact"><svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-mail"/></svg><span class="tip">Contact</span></a>
+    <a href="#settings" data-page="settings" class="dock-link" aria-label="Settings"><svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-settings"/></svg><span class="tip">Settings</span></a>
     <span class="dock-divider"></span>
-    <a class="dock-avatar" id="profile-shortcut" href="#contact" title="Profile"><img src="assets/sreeram-profile.jpg" alt="M Sreeram Reddy"></a>
-    <button class="dock-trash" id="trash-shortcut" title="Trash" aria-label="Trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg></button>
+    <a class="dock-link dock-avatar" id="profile-shortcut" href="#home" aria-label="Profile"><img src="assets/sreeram-profile.jpg" alt=""><span class="tip">Profile</span></a>
+    <button class="dock-link dock-trash" id="trash-shortcut" aria-label="Trash"><svg class="i" width="30" height="30" aria-hidden="true"><use href="#i-trash-2"/></svg><span class="tip">Trash</span></button>
   </nav>
 
-  <button class="chat-launcher" id="chat-launcher" aria-label="Chat with AI" aria-expanded="false"><span class="chat-launch-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H7l-4 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span><span class="chat-pulse"></span></button>
-  <button class="chat-close-floating" id="chat-close-floating" aria-label="Close chat">×</button>
+  <button class="chat-launcher" id="chat-launcher" aria-label="Chat with AI" aria-expanded="false"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-message-square"/></svg><span class="tip">Chat with AI</span></button>
   <section class="chat-window" id="chat-window" aria-label="AI conversation" aria-hidden="true">
-     <header class="chat-head"><div class="window-dots" role="group" aria-label="Chat window controls"><button class="window-dot window-close" data-chat-control="close" aria-label="Close chat"></button><button class="window-dot window-minimize" data-chat-control="minimize" aria-label="Minimize chat"></button><button class="window-dot window-maximize" data-chat-control="expand" aria-label="Expand chat" aria-pressed="false"></button></div><div class="chat-head-title"><span class="bot-avatar">S<span>.</span></span><div><strong>Sreeram AI</strong><small><i></i> Online</small></div></div></header>
-    <div class="chat-messages" id="chat-messages"><div class="bot-message">Hi! I’m Sreeram’s AI assistant. How can I help you today?</div><div class="quick-questions"><button data-question="What are Sreeram’s top skills?">What are Sreeram’s top skills?</button><button data-question="Tell me about his projects.">Tell me about his projects.</button><button data-question="How can I contact Sreeram?">How can I contact Sreeram?</button><button data-question="What is his experience?">What is his experience?</button></div></div>
-    <form class="chat-form" id="chat-form"><input id="chat-input" type="text" placeholder="Ask me anything…" autocomplete="off" aria-label="Ask me anything"><button type="submit" aria-label="Send message">➤</button></form>
+    <header class="chat-head"><div class="window-dots" role="group" aria-label="Chat window controls"><button class="window-dot window-close" data-chat-control="close" aria-label="Close chat"></button><button class="window-dot window-minimize" data-chat-control="minimize" aria-label="Minimize chat"></button><button class="window-dot window-maximize" data-chat-control="expand" aria-label="Expand chat" aria-pressed="false"></button></div><div class="chat-head-title"><span class="bot-avatar"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-bot"/></svg></span><div><strong>Sreeram AI</strong><small>Online</small></div></div></header>
+    <div class="chat-messages" id="chat-messages"><div class="bot-message">Hi! I’m Sreeram’s AI assistant. How can I help you today?</div><div class="quick-questions"><button data-question="What are Sreeram’s top skills?">What are Sreeram’s top skills?</button><button data-question="Tell me about Sreeram’s projects.">Tell me about Sreeram’s projects.</button><button data-question="How can I contact Sreeram?">How can I contact Sreeram?</button><button data-question="What is Sreeram’s experience?">What is Sreeram’s experience?</button></div></div>
+    <form class="chat-form" id="chat-form"><input id="chat-input" type="text" placeholder="Ask me anything..." autocomplete="off" aria-label="Ask me anything"><button type="submit" aria-label="Send message"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-send"/></svg></button></form>
   </section>
-  <div class="trash-panel" id="trash-panel" aria-hidden="true"><button id="trash-close" aria-label="Close Trash">×</button><span class="trash-icon">▤</span><strong>Trash is Empty</strong><small>Items moved here appear for 30 days.</small></div>
+  <div class="trash-panel" id="trash-panel" role="dialog" aria-label="Trash" aria-hidden="true"><button id="trash-close" aria-label="Close Trash"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button><svg class="i" width="40" height="40" aria-hidden="true"><use href="#i-trash-2"/></svg><strong>Trash is Empty</strong><small>Items moved here appear for 30 days.</small></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="text/template" id="home-template">
-    <section class="hero-window">
-      <div class="hero-content">
-        <div class="portrait-column">
-          <div class="portrait-frame"><img src="assets/sreeram-profile.jpg" alt="Portrait of M Sreeram Reddy"><div class="portrait-dots window-dots" role="group" aria-label="Home window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close home window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize home window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize home window" aria-pressed="false"></button></div><div class="portrait-caption">BASED IN BENGALURU / OPEN TO ANY WORK MODE</div></div>
-        </div>
-        <div class="hero-copy">
-          <h1>M Sreeram Reddy</h1>
-          <div class="hero-role" aria-label="Data Engineer, Data Analyst, BI Developer, AI and ML Engineer"><span id="hero-role-text" aria-hidden="true">DATA ENGINEER</span><i class="hero-role-caret" aria-hidden="true"></i></div>
-          <div class="hero-rule"></div>
-          <p class="hero-bio">I build useful digital experiences and turn complex data into clear insights. My work spans full stack development, analytics, business intelligence, and applied machine learning.</p>
-          <div class="hero-actions"><a class="primary-action" href="#projects"><span>View Projects</span><b>↗</b></a><a class="secondary-action" href="#calendar"><span>▣ &nbsp; Book a Meeting</span><b>↗</b></a><a class="resume-action" href="assets/sreeram-resume.pdf" download><span>↓</span> Resume</a></div>
-        </div>
+    <section class="hero-window glass">
+      <div class="portrait-frame"><img src="assets/sreeram-profile.jpg" alt="Portrait of M Sreeram Reddy"><div class="portrait-overlay"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><p class="portrait-caption">Based in Bengaluru / Open to any work mode</p></div></div>
+      <div class="hero-copy">
+        <h1>M Sreeram Reddy</h1>
+        <div class="hero-role" aria-label="Data Engineer, Data Analyst, BI Developer, AI and ML Engineer"><span id="hero-role-text" aria-hidden="true">DATA ENGINEER</span><i class="hero-role-caret" aria-hidden="true">|</i></div>
+        <div class="hero-rule"></div>
+        <p class="hero-bio">I build useful digital experiences and turn complex data into clear insights. My work spans full stack development, analytics, business intelligence, and applied machine learning.</p>
+        <div class="hero-actions"><a class="button primary" href="#projects">View Projects</a><a class="button" href="#calendar"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-calendar"/></svg>Book a Meeting</a><a class="button" href="assets/sreeram-resume.pdf" download>Resume</a></div>
       </div>
     </section>
   </script>
 
   <script type="text/template" id="projects-template">
-    <section class="desktop-window project-window" data-view="explorer">
-      <header class="project-titlebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><span id="project-window-title">project.py — M Sreeram Reddy</span><div class="project-title-tools"><button data-project-view="explorer" class="selected" aria-label="Explorer view">▤</button><button data-project-view="grid" aria-label="Grid view">▦</button></div></header>
+    <section class="project-window force-dark" data-view="explorer">
+      <header class="project-titlebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><span id="project-window-title"></span></header>
+      <div class="editor-tabs"><div class="editor-tab" id="editor-tab"></div></div>
+      <div class="editor-breadcrumb" id="editor-breadcrumb"></div>
+      <div class="mobile-profile"><img src="assets/sreeram-profile.jpg" alt=""><div><h2>M Sreeram Reddy</h2><p>Data Engineer · Bengaluru, India</p></div></div>
+      <div class="mobile-tabs"><button data-project-view="explorer"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-files"/></svg>Explorer</button><button data-project-view="grid"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-layout-grid"/></svg>Grid View</button></div>
       <div class="project-workspace">
-        <aside class="activity-bar" aria-label="Project tools"><button class="activity-button active" data-project-view="explorer" title="Explorer" aria-label="Explorer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg></button><button class="activity-button" data-project-view="grid" title="Applications" aria-label="Applications"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button><button class="activity-button" data-project-view="source" title="Source control" aria-label="Source control"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 6h5a5 5 0 0 1 5 5v5M6 8v10"/></svg></button><button class="activity-button" data-project-view="run" title="Run projects" aria-label="Run projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg></button><button class="activity-button" data-project-view="extensions" title="Extensions" aria-label="Extensions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4h3a2 2 0 1 1 0 4H3v4a2 2 0 0 0 2 2h4v-3a2 2 0 1 1 4 0v3h4a2 2 0 0 0 2-2v-4h-3a2 2 0 1 1 0-4h3V5a2 2 0 0 0-2-2h-4v3a2 2 0 1 1-4 0z"/></svg></button><span class="activity-spacer"></span><button class="activity-button account-button" data-project-view="account" title="Account" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></button></aside>
-        <aside class="explorer-pane"><div class="explorer-title">EXPLORER <button aria-label="More explorer options">···</button></div><div class="folder-title">⌄ &nbsp; SREERAM-PORTFOLIO</div><div class="folder-subtitle">⌄ &nbsp; PROJECTS</div><div id="project-file-list" class="project-file-list"></div></aside>
+        <aside class="activity-bar" aria-label="Project tools"><button class="activity-button" data-project-view="explorer" title="Explorer" aria-label="Explorer"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-files"/></svg></button><button class="activity-button" data-project-view="grid" title="Grid View" aria-label="Grid View"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-layout-grid"/></svg></button><button class="activity-button" data-project-view="source" title="Source Control" aria-label="Source Control"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-git-branch"/></svg></button><button class="activity-button" data-project-view="run" title="Run and Debug" aria-label="Run and Debug"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-play"/></svg></button><button class="activity-button" data-project-view="extensions" title="Extensions" aria-label="Extensions"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-blocks"/></svg></button><span class="activity-spacer"></span><button class="activity-button" data-project-view="account" title="Account" aria-label="Account"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-circle-user"/></svg></button><a class="activity-button" href="#settings" title="Settings" aria-label="Settings"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-settings"/></svg></a></aside>
+        <aside class="explorer-pane"><div class="explorer-title"><span>Explorer</span><span class="explorer-tools" aria-hidden="true"><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-files"/></svg><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-chevron-down"/></svg></span><button class="explorer-close" data-explorer-close aria-label="Close explorer"><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-x"/></svg></button></div><div class="folder-title"><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-chevron-down"/></svg>Sreeram-Portfolio</div><div class="folder-subtitle"><svg class="i" width="12" height="12" aria-hidden="true"><use href="#i-chevron-down"/></svg>projects</div><div id="project-file-list"></div></aside>
         <section class="code-editor" id="project-editor"></section>
         <aside class="project-preview" id="project-preview"></aside>
-        <section id="project-tool-view" class="project-tool-view" aria-live="polite"></section><section id="project-grid-view" class="project-grid-view"></section>
+        <section id="project-tool-view" class="project-tool-view" aria-live="polite"></section>
+        <section id="project-grid-view" class="project-grid-view"></section>
       </div>
-      <footer class="editor-status"><span>⑂ main*</span><span>● 0 &nbsp; ◉ 0</span><span id="editor-position">Ln 1, Col 1</span><span>Spaces: 2</span><span>UTF-8</span><span id="editor-language">PYTHON</span><span>✓ Ready</span></footer>
+      <footer class="editor-status"><span><svg class="i" width="12" height="12" aria-hidden="true"><use href="#i-git-branch"/></svg>main*</span><span><svg class="i" width="12" height="12" aria-hidden="true"><use href="#i-circle-x"/></svg>0</span><span><svg class="i" width="12" height="12" aria-hidden="true"><use href="#i-info"/></svg>0</span><span class="status-spacer"></span><span>Ln 1, Col 1</span><span>Spaces: 2</span><span>UTF-8</span><span id="editor-language">PYTHON</span><span><svg class="i" width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg>Prettier</span></footer>
     </section>
   </script>
 
   <script type="text/template" id="skills-template">
-    <section class="skills-window">
-      <header class="skills-heading"><h1>Skills</h1><label class="skill-search"><span>⌕</span><input id="skill-search" type="search" placeholder="App Library" aria-label="Search skills"></label><div class="skills-page-count" id="skills-page-count">Page 1 of 2</div><a class="skills-settings" href="#settings" aria-label="Open settings">⚙</a></header>
-      <nav class="skill-filters" id="skill-filters" aria-label="Filter skills"><button class="skill-filter active" data-filter="all">All</button><button class="skill-filter" data-filter="frontend">Frontend</button><button class="skill-filter" data-filter="backend">Backend</button><button class="skill-filter" data-filter="ai">AI &amp; ML</button><button class="skill-filter" data-filter="data">Data</button><button class="skill-filter" data-filter="tools">Tools &amp; DevOps</button><button class="skill-filter" data-filter="languages">Languages</button></nav>
+    <section class="skills-window glass">
+      <header class="skills-heading"><h1>Skills</h1><label class="skill-search"><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-search"/></svg><input id="skill-search" type="search" placeholder="App Library" aria-label="Search skills"></label><div class="skills-heading-end"><span id="skills-page-count">Page 1 of 2</span><a class="skills-settings" href="#settings" aria-label="Open settings"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-settings"/></svg></a></div></header>
+      <nav class="skill-filters" id="skill-filters" aria-label="Filter skills"><button class="skill-filter" data-filter="all">All</button><button class="skill-filter" data-filter="frontend">Frontend</button><button class="skill-filter" data-filter="backend">Backend</button><button class="skill-filter" data-filter="ai">AI &amp; ML</button><button class="skill-filter" data-filter="data">Data</button><button class="skill-filter" data-filter="tools">Tools &amp; DevOps</button><button class="skill-filter" data-filter="languages">Languages</button></nav>
       <div class="skill-grid" id="skill-grid"></div>
-      <div class="skill-pagination"><button id="skill-prev" data-page-step="-1" aria-label="Previous skill page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><div class="skill-dots" id="skill-dots"></div><button id="skill-next" data-page-step="1" aria-label="Next skill page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+      <div class="skill-pagination"><div><button id="skill-prev" data-page-step="-1" aria-label="Previous skill page"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><span class="skill-dots" id="skill-dots"></span><button id="skill-next" data-page-step="1" aria-label="Next skill page"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div></div>
     </section>
   </script>
 
   <script type="text/template" id="experience-template">
-    <section class="desktop-window experience-window">
-      <header class="experience-titlebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><strong id="experience-window-title">Experience</strong><div class="experience-tools"><button title="Share">♧</button><button title="Grid view">▦</button><button title="List view">☰</button><button title="Sort">◷</button></div></header>
-      <div class="experience-layout">
-        <aside class="experience-sidebar"><label class="experience-search"><span>⌕</span><input id="experience-search" placeholder="Search" aria-label="Search experience"></label><h2>FOLDERS</h2><div class="experience-folder-list" id="experience-folder-list"></div><h2 class="smart-folder-heading">SMART FOLDERS</h2><button class="experience-folder smart-folder" data-exp-folder="recent"><span class="folder-symbol">▤</span><strong>Recently Deleted</strong><small>0</small></button></aside>
-        <section class="experience-record-list" id="experience-record-list"></section>
-        <article class="experience-detail" id="experience-detail"></article>
-      </div>
+    <section class="experience-window" data-level="folders">
+      <header class="experience-mobile-bar"><span class="mobile-dots"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div></span><button data-exp-back aria-label="Back"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-chevron-left"/></svg>Back</button><strong>Experience</strong></header>
+      <aside class="experience-sidebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><label class="experience-search"><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-search"/></svg><input id="experience-search" type="search" placeholder="Search" aria-label="Search experience"></label><h2>Folders</h2><div id="experience-folder-list"></div><h2>Smart Folders</h2><button class="experience-folder" data-exp-folder="recent"><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-trash-2"/></svg><strong>Recently Deleted</strong><svg class="i row-chevron" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></aside>
+      <section class="experience-record-list" id="experience-record-list"></section>
+      <article class="experience-detail" id="experience-detail"></article>
     </section>
   </script>
 
   <script type="text/template" id="calendar-template">
-    <section class="calendar-window">
+    <section class="calendar-window force-dark">
       <header class="calendar-titlebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><span>Book a Meeting — M Sreeram Reddy</span></header>
       <div class="calendar-layout">
-        <aside class="calendar-profile"><img src="assets/sreeram-profile.jpg" alt="M Sreeram Reddy"><h1>M Sreeram Reddy</h1><p>15 min meeting</p><div class="calendar-meta"><span><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>15m</span><span><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></i>Cal Video</span><span><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></i>Asia/Kolkata</span></div></aside>
-        <div class="calendar-embed" id="cal-embed" aria-label="Cal.com booking calendar"></div>
+        <aside class="calendar-profile"><div class="calendar-person"><img src="assets/sreeram-profile.jpg" alt=""><div><h1>M Sreeram Reddy</h1><p>15 min meeting</p></div></div><div class="calendar-meta"><span><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-clock"/></svg>15m</span><span><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-video"/></svg>Cal Video</span><span><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-globe"/></svg>Asia/Kolkata</span></div></aside>
+        <div class="calendar-main"><div class="calendar-embed" id="cal-embed" aria-label="Cal.com booking calendar"></div><footer>Powered by <b>Cal.com</b></footer></div>
       </div>
     </section>
   </script>
 
   <script type="text/template" id="contact-template">
-    <section class="contact-window">
-      <aside class="contact-sidebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><div class="contact-profile"><img src="assets/sreeram-profile.jpg" alt="M Sreeram Reddy"><div><h1>M Sreeram Reddy</h1><p>Data Engineer · Bengaluru, India</p></div></div><span class="contact-sidebar-label">SYSTEM</span><nav class="contact-tabs"><a class="active" href="#contact">✉ &nbsp; Contact</a><a href="#settings">⚙ &nbsp; Appearance</a><a href="#settings">⚙ &nbsp; Desktop &amp; Dock</a><a href="#projects">▣ &nbsp; Projects</a><a href="#home">⌂ &nbsp; About</a></nav></aside>
-      <main class="contact-main"><header class="contact-heading"><h1>Contact</h1></header><div class="contact-content">
-        <h2>CONTACT CHANNELS</h2>
+    <section class="contact-window glass">
+      <aside class="panel-sidebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><div class="panel-profile"><img src="assets/sreeram-profile.jpg" alt=""><div><h2>M Sreeram Reddy</h2><p>Data Engineer · Bengaluru, India</p></div></div><span class="panel-label">System</span><nav class="panel-tabs"><a class="active" href="#contact"><svg class="i fill" width="18" height="18" aria-hidden="true"><use href="#i-user"/></svg>Contact</a><a href="#settings" data-open-settings="appearance"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-settings"/></svg>Appearance</a><a href="#settings" data-open-settings="background"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-settings"/></svg>Desktop &amp; Dock</a><a href="#projects"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-settings"/></svg>Projects</a><a href="#home"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-settings"/></svg>About</a></nav></aside>
+      <div class="contact-main"><header class="contact-heading"><h1>Contact</h1></header><div class="contact-content">
+        <h2>Contact Channels</h2>
         <div class="contact-channel-grid">
-          <a class="channel-card" href="mailto:sreeram2124@gmail.com"><span class="channel-icon email-icon">✉</span><strong>Email</strong></a>
-          <a class="channel-card" href="https://www.linkedin.com/in/m-sreeram-reddy-3820b1261/" target="_blank" rel="noreferrer"><span class="channel-icon linkedin-icon">in</span><strong>LinkedIn</strong></a>
-          <a class="channel-card" href="https://github.com/sreeram2124" target="_blank" rel="noreferrer"><span class="channel-icon github-icon"><img src="assets/skills/github.svg" alt=""></span><strong>GitHub</strong></a>
-          <a class="channel-card" href="https://x.com/sreeram2124" target="_blank" rel="noreferrer"><span class="channel-icon twitter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.932 4.932 0 0 0 2.163-2.723 9.99 9.99 0 0 1-3.127 1.195 4.916 4.916 0 0 0-8.384 4.482 13.95 13.95 0 0 1-10.13-5.14 4.822 4.822 0 0 0-.665 2.475 4.916 4.916 0 0 0 2.188 4.092 4.903 4.903 0 0 1-2.228-.616v.062a4.918 4.918 0 0 0 3.946 4.818 4.936 4.936 0 0 1-2.224.084 4.926 4.926 0 0 0 4.6 3.42A9.871 9.871 0 0 1 1.166 19.4a13.94 13.94 0 0 0 7.548 2.212c9.057 0 14.01-7.503 14.01-14.01 0-.213-.005-.425-.014-.636A10.012 10.012 0 0 0 24 4.59z"/></svg></span><strong>Twitter</strong></a>
-
+          <a class="channel-card" href="mailto:sreeram2124@gmail.com"><span class="channel-icon email-icon"><svg class="i fill" width="32" height="32" aria-hidden="true"><use href="#i-mail"/></svg></span><strong>Email</strong></a>
+          <a class="channel-card" href="https://www.linkedin.com/in/m-sreeram-reddy-3820b1261/" target="_blank" rel="noreferrer"><span class="channel-icon linkedin-icon"><svg class="i fill" width="32" height="32" aria-hidden="true"><use href="#i-linkedin"/></svg></span><strong>LinkedIn</strong></a>
+          <a class="channel-card" href="https://github.com/sreeram2124" target="_blank" rel="noreferrer"><span class="channel-icon github-icon"><svg class="i fill" width="32" height="32" aria-hidden="true"><use href="#i-github"/></svg></span><strong>GitHub</strong></a>
+          <a class="channel-card" href="https://x.com/sreeram2124" target="_blank" rel="noreferrer"><span class="channel-icon twitter-icon"><svg class="i fill" width="32" height="32" aria-hidden="true"><use href="#i-twitter"/></svg></span><strong>Twitter</strong></a>
         </div>
-        <h2 class="direct-details-title">DIRECT DETAILS</h2>
-        <div class="direct-details"><a class="detail-row" href="mailto:sreeram2124@gmail.com"><span class="detail-icon">✉</span><strong>Direct Email</strong><code>sreeram2124@gmail.com</code><b>›</b></a><div class="detail-row location-detail-row"><span class="detail-icon location-icon">⌖</span><div class="location-copy"><strong>Location</strong><small>Bengaluru, India · Open to any work mode</small></div><div class="contact-map" role="img" aria-label="Stylized map of Bengaluru, India"><span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-pin">●</span><strong>BENGALURU</strong><small>INDIA</small></div></div><div class="detail-row"><span class="detail-icon">◷</span><strong>Meeting links</strong><div class="meeting-links"><a href="https://cal.com/m-sreeram-reddy-d4ftjr" target="_blank" rel="noreferrer">Cal.com ↗</a><a href="https://calendly.com/sreeram2124/new-meeting" target="_blank" rel="noreferrer">Calendly ↗</a></div></div></div>
-        <p class="contact-note">Open to opportunities and conversations about full stack development, data analytics, business intelligence, and applied machine learning.</p>
-      </div></main>
+        <h2>Direct Details</h2>
+        <div class="direct-details">
+          <a class="detail-row" href="mailto:sreeram2124@gmail.com"><span class="detail-icon"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-mail"/></svg></span><strong>Direct Email</strong><code>sreeram2124@gmail.com</code></a>
+          <div class="detail-row"><span class="detail-icon location-icon"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-map-pin"/></svg></span><div class="location-copy"><strong>Location</strong><small>Bengaluru, India · Open to any work mode</small></div><div class="contact-map" role="img" aria-label="Stylised street map"><svg viewBox="0 0 192 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="map-a" width="6" height="7" patternUnits="userSpaceOnUse"><path d="M6 0H0V7"/></pattern><pattern id="map-b" width="7" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M7 0H0V6"/></pattern></defs><path class="map-land-a" d="M38 0H192V52L128 58 96 96H52L44 60Z"/><path class="map-land-b" d="M128 58 192 52V96H96Z"/><path class="map-road" d="M38 0 44 60 52 96M192 22 118 40 44 34M96 96 128 58 192 52M118 0V40L128 58M150 0 156 96"/></svg></div></div>
+          <div class="detail-row"><span class="detail-icon"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-calendar"/></svg></span><strong>Meeting Links</strong><div class="meeting-links"><a href="https://cal.com/m-sreeram-reddy-d4ftjr" target="_blank" rel="noreferrer">Cal.com<svg class="i" width="12" height="12" aria-hidden="true"><use href="#i-external-link"/></svg></a><a href="https://calendly.com/sreeram2124/new-meeting" target="_blank" rel="noreferrer">Calendly<svg class="i" width="12" height="12" aria-hidden="true"><use href="#i-external-link"/></svg></a></div></div>
+        </div>
+        <p class="contact-note">"Open to opportunities and conversations about full stack development, data analytics, business intelligence, and applied machine learning."</p>
+      </div></div>
     </section>
   </script>
 
   <script type="text/template" id="settings-template">
-    <section class="settings-screen">
-      <div class="settings-mobile-profile"><img src="assets/sreeram-profile.jpg" alt="M Sreeram Reddy"><div><h1>M Sreeram Reddy</h1><p>Profile, preferences, and workspace</p></div></div>
-      <nav class="settings-mobile-tabs" aria-label="Settings sections"><button class="settings-tab" data-settings-tab="appearance">▱ &nbsp; Appearance</button><button class="settings-tab" data-settings-tab="background">◉ &nbsp; Background</button><button class="settings-tab" data-settings-tab="typography">T &nbsp; Typography</button></nav>
-      <section class="settings-window"><header class="settings-titlebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div></header><aside class="settings-sidebar"><span class="settings-sidebar-label">SYSTEM SETTINGS</span><button class="settings-tab" data-settings-tab="appearance"><span>▱</span>Appearance</button><button class="settings-tab" data-settings-tab="background"><span>◉</span>Background</button><button class="settings-tab" data-settings-tab="typography"><span>T</span>Typography</button></aside><main id="settings-panel" class="settings-panel"></main></section>
+    <section class="settings-window">
+      <aside class="panel-sidebar"><div class="window-dots" role="group" aria-label="Window controls"><button class="window-dot window-close" data-window-action="close" aria-label="Close window"></button><button class="window-dot window-minimize" data-window-action="minimize" aria-label="Minimize window"></button><button class="window-dot window-maximize" data-window-action="maximize" aria-label="Maximize window" aria-pressed="false"></button></div><div class="panel-profile"><img src="assets/sreeram-profile.jpg" alt=""><div><h2>M Sreeram Reddy</h2><p>Data Engineer · Bengaluru, India</p></div></div><span class="panel-label">System Settings</span><nav class="panel-tabs" aria-label="Settings sections"><button data-settings-tab="appearance"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-monitor"/></svg>Appearance</button><button data-settings-tab="background"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-palette"/></svg>Background</button><button data-settings-tab="typography"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-type"/></svg>Typography</button></nav></aside>
+      <div id="settings-panel" class="settings-panel"></div>
     </section>
   </script>
 </body>

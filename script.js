@@ -2,63 +2,81 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
 
-function projectFileIcon(file) {
-  const extension = String(file).split(".").pop().toLowerCase();
-  const codeExtensions = new Set(["py", "java", "js", "ts", "tsx", "jsx", "ipynb", "sql"]);
-  const color = extension === "json" ? "#facc15" : ["ts", "tsx", "js", "jsx"].includes(extension) ? "#93c5fd" : "#60a5fa";
-  const inside = extension === "json"
-    ? '<path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/>'
-    : extension === "pbix"
-      ? '<path d="M8 17v-4M12 17V9M16 17v-6"/>'
-      : codeExtensions.has(extension)
-        ? '<path d="m10 12.5-2 2.5 2 2.5m4-5 2 2.5-2 2.5"/>'
-        : '<path d="M8 13h8M8 17h8"/>';
-  return '<span class="project-file-icon project-file-icon--' + escapeHTML(extension) + '" style="--file-icon-color:' + color + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>' + inside + '</svg></span>';
-}
+const icon = (name, size = 16, className = "") => '<svg class="i ' + className + '" width="' + size + '" height="' + size + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
 
-function highlightCodeLine(line) {
-  const source = String(line);
-  if (/^\s*(\/\/|#)/.test(source)) return '<span class="syntax-comment">' + escapeHTML(source) + '</span>';
-  let html = "", cursor = 0;
-  const strings = /(['"])(.*?)\1/g;
-  let match;
-  while ((match = strings.exec(source))) {
-    html += escapeHTML(source.slice(cursor, match.index));
-    const key = /^\s*:/.test(source.slice(strings.lastIndex));
-    html += '<span class="' + (key ? "syntax-key" : "syntax-string") + '">' + escapeHTML(match[0]) + '</span>';
-    cursor = strings.lastIndex;
-  }
-  html += escapeHTML(source.slice(cursor));
-  return html;
+const fileTypes = {
+  py: {language:"PYTHON", icon:"file-code", tone:"py"},
+  ipynb: {language:"JUPYTER", icon:"file-json", tone:"nb"},
+  pbix: {language:"POWER BI", icon:"file-chart-column", tone:"bi"},
+  java: {language:"JAVA", icon:"file-code", tone:"java"}
+};
+const fileType = file => fileTypes[file.split(".").pop().toLowerCase()] || fileTypes.py;
+const projectFileIcon = (file, size = 16) => icon(fileType(file).icon, size, "file-" + fileType(file).tone);
+
+function projectCode(project) {
+  const token = (type, text) => '<span class="tok-' + type + '">' + escapeHTML(text) + '</span>';
+  const line = (level, html) => '<div class="code-line" style="--level:' + level + '">' + html + '</div>';
+  const className = project.title.replace(/&/g, "And").replace(/[^A-Za-z0-9]+/g, "");
+  const quoted = text => token("string", '"' + text + '"');
+  const stack = project.stack.map(quoted).join(", ");
+  if (project.file.endsWith(".java")) return [
+    line(0, token("keyword", "public class ") + token("class", className) + " " + token("bracket", "{")),
+    line(1, token("class", "String") + " tag = " + quoted(project.category) + ";"),
+    line(1, token("class", "String") + " description = " + quoted(project.description) + ";"),
+    line(1, token("class", "String[]") + " stack = " + token("bracket", "{") + stack + token("bracket", "}") + ";"),
+    line(0, token("bracket", "}"))
+  ].join("");
+  const self = name => token("self", "self") + "." + name + " = ";
+  return [
+    line(0, token("keyword", "class ") + token("class", className) + ":"),
+    line(1, token("keyword", "def ") + token("function", "__init__") + "(" + token("self", "self") + "):"),
+    line(2, self("tag") + quoted(project.category)),
+    line(2, self("description") + quoted(project.description)),
+    line(2, self("stack") + token("bracket", "[") + stack + token("bracket", "]"))
+  ].join("");
 }
 
 const projects = [
-  {file:"chocolate_sales.pbix", title:"Chocolate Sales Analytics", category:"Analytics", description:"Interactive business intelligence dashboard exploring sales, profit, shipments, products, and regional performance.", stack:["Power BI","DAX","Power Query"], repo:"Chocolate-Sales-PowerBI-Dashboard", code:["dashboard = {","  'focus': ['sales', 'profit', 'shipments'],","  'tools': ['Power BI', 'DAX', 'Power Query'],","  'output': 'interactive business insights'","}"]},
-  {file:"global_warming.pbix", title:"Global Warming Analytics Dashboard", category:"Analytics", description:"A climate data dashboard for exploring temperature and emissions patterns with interactive filtering and regional drill-downs.", stack:["Power BI","Python","Pandas","DAX"], repo:"GlobalWarming-power-BI-project", code:["climate_dashboard = {","  'question': 'How are climate patterns changing?',","  'prepare': ['clean', 'model', 'validate'],","  'explore': ['temperature', 'emissions', 'region']","}"]},
-  {file:"wildfire_aqi.py", title:"Wildfire Smoke & AQI Trends", category:"AI & ML", description:"Environmental data exploration combining wildfire signals from NASA FIRMS with air quality and geospatial trends.", stack:["Python","NASA FIRMS","Air Quality","Geospatial Data"], repo:"wildfire-smoke-prediction-and-AQI-trends-using-NASA-FIRMS", code:["environment_study = {","  'signals': ['NASA FIRMS', 'air quality'],","  'methods': ['explore', 'compare', 'visualize'],","  'focus': 'wildfire smoke and AQI trends'","}"]},
-  {file:"smart_city.py", title:"Smart City Data Explorer", category:"Data", description:"A geospatial exploration project using environmental and fire activity information from NASA FIRMS.", stack:["Python","NASA FIRMS","Geospatial Data"], repo:"SMART-CITY-NASA-FIRMS", code:["city_explorer = {","  'view': 'geospatial',","  'layers': ['city context', 'fire activity'],","  'source': 'NASA FIRMS'","}"]},
-  {file:"fraud_detection.ipynb", title:"Credit Card Fraud Detection", category:"AI & ML", description:"Transaction risk analysis with exploratory analysis, feature engineering, classification, evaluation, and fraud reporting.", stack:["Python","Pandas","Classification","Power BI"], repo:"CREDIT-CARD-FRAUD-DETECTION", code:["fraud_analysis = {","  'task': 'transaction risk classification',","  'workflow': ['EDA', 'features', 'evaluation'],","  'report': 'fraud trends and model metrics'","}"]},
-  {file:"air_quality.ipynb", title:"Air Quality Prediction", category:"AI & ML", description:"Machine learning exploration of air quality data and predictive modelling.", stack:["Python","Machine Learning","Air Quality"], repo:"Air-Quality-Prediction", code:["air_quality_model = {","  'domain': 'air quality',","  'stages': ['prepare data', 'fit model', 'review'],","  'goal': 'explore air quality prediction'","}"]},
-  {file:"image_classification.ipynb", title:"Dog vs Cat Image Classification", category:"AI & ML", description:"Deep learning image classification project for distinguishing dog and cat images.", stack:["Python","Deep Learning","Computer Vision"], repo:"Dog-vs-Cat-Image-Classification-Deep-Learning", code:["image_classifier = {","  'task': 'image classification',","  'classes': ['dog', 'cat'],","  'approach': 'deep learning'","}"]},
-  {file:"attendance_system.py", title:"Face Recognition Attendance System", category:"AI & ML", description:"Attendance management project using face recognition to assist identity-based attendance tracking.", stack:["Python","Computer Vision","Face Recognition"], repo:"Attendance-Management-system-using-face-recognition-master", code:["attendance_system = {","  'workflow': ['capture', 'recognize', 'record'],","  'focus': 'attendance management',","  'method': 'face recognition'","}"]},
-  {file:"potato_disease.py", title:"Potato Disease Detection", category:"AI & ML", description:"Image-based plant disease detection project using machine learning techniques.", stack:["Python","Deep Learning","Image Classification"], repo:"potato-disease-detection-main", code:["plant_model = {","  'domain': 'plant health',","  'input': 'potato leaf image',","  'task': 'disease detection'","}"]},
-  {file:"cgpa_calculator.java", title:"CGPA Calculator", category:"Java", description:"A utility project for calculating academic grade point averages.", stack:["Java","Application Development"], repo:"cgpa-calculator", code:["public class CgpaCalculator {","  public static void main(String[] args) {","    System.out.println(\"Calculate CGPA\");","  }","}"]},
-  {file:"order_management.java", title:"Order Management System", category:"Java", description:"A software project for organizing order management workflows.", stack:["Java","Database"], repo:"order-management-system", code:["public class OrderManagement {","  // Manage and track orders","  void createOrder() { }","  void updateOrder() { }","}"]},
-  {file:"train_reservation.java", title:"Train Reservation System", category:"Java", description:"A reservation system project for managing train booking workflows.", stack:["Java","Application Development"], repo:"TrainReservationSystem", code:["public class TrainReservation {","  // Search routes and manage bookings","  void reserveSeat() { }","}"]}
+  {file:"chocolate_sales.pbix", title:"Chocolate Sales Analytics", category:"Analytics", description:"Interactive business intelligence dashboard exploring sales, profit, shipments, products, and regional performance.", stack:["Power BI","DAX","Power Query"], repo:"Chocolate-Sales-PowerBI-Dashboard"},
+  {file:"global_warming.pbix", title:"Global Warming Analytics Dashboard", category:"Analytics", description:"A climate data dashboard for exploring temperature and emissions patterns with interactive filtering and regional drill-downs.", stack:["Power BI","Python","Pandas","DAX"], repo:"GlobalWarming-power-BI-project"},
+  {file:"wildfire_aqi.py", title:"Wildfire Smoke & AQI Trends", category:"AI & ML", description:"Environmental data exploration combining wildfire signals from NASA FIRMS with air quality and geospatial trends.", stack:["Python","NASA FIRMS","Air Quality","Geospatial Data"], repo:"wildfire-smoke-prediction-and-AQI-trends-using-NASA-FIRMS"},
+  {file:"smart_city.py", title:"Smart City Data Explorer", category:"Data", description:"A geospatial exploration project using environmental and fire activity information from NASA FIRMS.", stack:["Python","NASA FIRMS","Geospatial Data"], repo:"SMART-CITY-NASA-FIRMS"},
+  {file:"fraud_detection.ipynb", title:"Credit Card Fraud Detection", category:"AI & ML", description:"Transaction risk analysis with exploratory analysis, feature engineering, classification, evaluation, and fraud reporting.", stack:["Python","Pandas","Classification","Power BI"], repo:"CREDIT-CARD-FRAUD-DETECTION"},
+  {file:"air_quality.ipynb", title:"Air Quality Prediction", category:"AI & ML", description:"Machine learning exploration of air quality data and predictive modelling.", stack:["Python","Machine Learning","Air Quality"], repo:"Air-Quality-Prediction"},
+  {file:"image_classification.ipynb", title:"Dog vs Cat Image Classification", category:"AI & ML", description:"Deep learning image classification project for distinguishing dog and cat images.", stack:["Python","Deep Learning","Computer Vision"], repo:"Dog-vs-Cat-Image-Classification-Deep-Learning"},
+  {file:"attendance_system.py", title:"Face Recognition Attendance System", category:"AI & ML", description:"Attendance management project using face recognition to assist identity-based attendance tracking.", stack:["Python","Computer Vision","Face Recognition"], repo:"Attendance-Management-system-using-face-recognition-master"},
+  {file:"potato_disease.py", title:"Potato Disease Detection", category:"AI & ML", description:"Image-based plant disease detection project using machine learning techniques.", stack:["Python","Deep Learning","Image Classification"], repo:"potato-disease-detection-main"},
+  {file:"cgpa_calculator.java", title:"CGPA Calculator", category:"Java", description:"A utility project for calculating academic grade point averages.", stack:["Java","Application Development"], repo:"cgpa-calculator"},
+  {file:"order_management.java", title:"Order Management System", category:"Java", description:"A software project for organizing order management workflows.", stack:["Java","Database"], repo:"order-management-system"},
+  {file:"train_reservation.java", title:"Train Reservation System", category:"Java", description:"A reservation system project for managing train booking workflows.", stack:["Java","Application Development"], repo:"TrainReservationSystem"}
 ].map(project => Object.assign(project, {url:"https://github.com/sreeram2124/" + project.repo}));
+const projectIcons = ["candy","thermometer","flame","building-2","credit-card","wind","cat","scan-face","leaf","calculator","package","train-front"];
+projects.forEach((project, index) => { project.icon = projectIcons[index]; });
 
+// Solid white glyphs for the skill tiles. Anything not listed here uses a Lucide icon.
+const skillGlyphs = {
+  react: '<svg viewBox="-11.5 -10.23174 23 20.46348" fill="none" stroke="currentColor"><circle r="2.05" fill="currentColor"/><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></svg>',
+  html: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>',
+  css: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm17.09 4.413L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531l-.232-2.718 10.059.003.23-2.622z"/></svg>',
+  javascript: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.045-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.451-.466-.705-.78-.99-.84-.796-1.92-1.14-3.555-1.035-1.65.105-2.85.75-3.405 1.89-.585 1.14-.39 2.445.255 3.3.69 1.08 1.98 1.59 3.975 2.31 1.005.36 1.92.765 2.13 1.56.15.54.075 1.126-.465 1.635-.555.51-1.425.585-2.175.39-.9-.24-1.515-.93-1.89-1.5-.885.51-.885.51-1.785.975.105.21.36.66.6 1.005 1.02 1.485 2.58 2.01 4.755 1.8 1.815-.165 2.985-1.065 3.54-2.22.585-1.14.435-2.52-.18-3.495zm-9.405-1.455c-.06-.375-.12-.631-.135-.705-.225-.81-.81-1.32-1.74-1.23-.765.03-1.245.42-1.425.99-.18.57-.045 1.2.375 1.68.42.495 1.185.81 2.325 1.29l.6-.03z"/></svg>',
+  python: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.924 0C8.957 0 7.189.13 5.823.375c-2.049.367-2.45 1.12-2.45 2.45v2.45h4.9v.816H1.375C.616 6.091 0 6.707 0 7.466v4.9c0 .76.616 1.375 1.375 1.375h1.633v2.45c0 1.33.401 2.083 2.45 2.45 1.366.245 3.134.375 6.1.375 2.967 0 4.735-.13 6.1-.375 2.049-.367 2.45-1.12 2.45-2.45v-2.45h-4.9v-.816h6.942c.76 0 1.375-.616 1.375-1.375v-4.9c0-.76-.616-1.375-1.375-1.375h-1.633v-2.45c0-1.33-.401-2.083-2.45-2.45C16.69.13 14.922 0 11.955 0h-.031zm-3.267 1.633c.45 0 .816.366.816.817 0 .45-.366.816-.816.816a.817.817 0 0 1-.817-.816c0-.451.366-.817.817-.817zm6.534 18.284c.45 0 .816.366.816.816 0 .45-.366.817-.816.817a.817.817 0 0 1-.817-.817c0-.45.366-.816.817-.816z"/></svg>',
+  java: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 13.5c0 1.5 1.5 2.5 3.5 3.5s4.5 1.5 6.5 1.5c2.5 0 4.5-.5 6-1.5s2.5-2 2.5-3.5c0-1.5-1-2.5-2.5-3.5s-4-1.5-6-1.5c-2.5 0-4.5.5-6 1.5s-2.5 2-2.5 3.5zm10.5-12c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zM4 19.5c0 1 1 2 2.5 2.5s3.5 1 5.5 1 4-.5 5.5-1 2.5-1.5 2.5-2.5c0-1-1-2-2.5-2.5s-3.5-1-5.5-1-4 .5-5.5 1-2.5 1.5-2.5 2.5z"/></svg>',
+  tensorflow: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L1.41 3.78l1.62 14.04L12 24l8.97-6.18 1.62-14.04L12 0zm0 3.24l7.29 2.61-1.35 11.61L12 21.06l-5.94-3.6-1.35-11.61L12 3.24zm-1.5 4.5h3v1.5h-3v-1.5zm0 3h3v6h-3v-6z"/></svg>',
+  postgresql: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>',
+  mongodb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.193 9.555c-1.134-4.589-3.694-8.415-4.933-9.555-.126-.118-.314-.118-.44 0-1.239 1.14-3.799 4.966-4.933 9.555-1.07 4.326.126 8.722 3.033 11.238v2.112c0 .597.484 1.08 1.08 1.08h1.64c.597 0 1.08-.484 1.08-1.08v-2.112c2.907-2.516 4.103-6.912 3.033-11.238z"/></svg>'
+};
 const skillItems = [
-  ["Python","languages","python.svg","linear-gradient(145deg,#306998,#ffd43b)"],["Java","languages","java.svg","#176b91"],["SQL","languages","database.svg","#355d8b"],["JavaScript","languages","javascript.svg","#f7df1e"],
-  ["Power BI","data","powerbi.svg","#27251f"],["DAX","data","powerbi.svg","#24252a"],["Excel","data","excel.svg","#176b43"],["Tableau","data","tableau.svg","#202a45"],
-  ["Pandas","data","pandas.svg","#150458"],["NumPy","data","numpy.svg","#013243"],["Data Visualization","data","chart.svg","#35677d"],["Statistics","data","sigma.svg","#514b78"],
-  ["Business Analysis","data","briefcase.svg","#526a8d"],["KPI Tracking","data","gauge.svg","#426455"],["Forecasting","data","chart-line.svg","#267267"],["Data Cleaning","data","cleaning.svg","#647950"],
-  ["Machine Learning","ai","tensorflow.svg","#e96c16"],["Deep Learning","ai","pytorch.svg","#2d2421"],["Computer Vision","ai","opencv.svg","#1b5379"],["Feature Engineering","ai","settings.svg","#775b38"],
-  ["ETL Pipelines","backend","workflow.svg","#2a6272"],["Data Modeling","backend","database.svg","#365777"],["JDBC","backend","java.svg","#176b91"],["Collections","backend","table.svg","#3c5d83"],
-  ["PostgreSQL","backend","postgresql.svg","#263c54"],["MySQL","backend","mysql.svg","#0e536e"],["MongoDB","backend","mongodb.svg","#173e36"],["AWS","tools","aws.svg","#232f3e"],
-  ["OCI","tools","oracle.svg","#342222"],["Git","tools","git.svg","#f05032"],["GitHub","tools","github.svg","#181717"],["Linux","tools","linux.svg","#3d3521"],
-  ["Power Query","tools","excel.svg","#1d3d70"],["Requirements Gathering","tools","clipboard-check.svg","#565d88"],["Data Integration","backend","workflow.svg","#2d6968"],["HTML","frontend","html5.svg","#e34f26"],
-  ["CSS","frontend","css3.svg","#1572b6"],["React","frontend","react.svg","#20232a"],["Responsive Design","frontend","monitor-smartphone.svg","#425e9c"],["UI Development","frontend","figma.svg","#27252a"]
-].map(([name, category, icon, background]) => ({name, category, icon, background}));
+  ["Python","languages","python","linear-gradient(to bottom right,#306998,#ffe873)"],["Java","languages","java","#007396"],["SQL","languages","database","#336791"],["JavaScript","languages","javascript","#f7df1e"],
+  ["Power BI","data","chart-column","#e8a90c"],["DAX","data","square-function","#20232a"],["Excel","data","table","#217346"],["Tableau","data","chart-line","#e97627"],
+  ["Pandas","data","grid-3x3","#150458"],["NumPy","data","box","#4d77cf"],["Data Visualization","data","chart-column","#11557c"],["Statistics","data","sigma","#7952b3"],
+  ["Business Analysis","data","briefcase","#0081cb"],["KPI Tracking","data","gauge","#10a37f"],["Forecasting","data","trending-up","#ff4b4b"],["Data Cleaning","data","eraser","#dea584"],
+  ["Machine Learning","ai","tensorflow","linear-gradient(to bottom right,#ff6f00,#ffa000)"],["Deep Learning","ai","cpu","#e25a1c"],["Computer Vision","ai","scan-eye","#00add8"],["Feature Engineering","ai","settings","#dd0031"],
+  ["ETL Pipelines","backend","workflow","#ff6d5a"],["Data Modeling","backend","layers","#0f172a"],["JDBC","backend","java","#007396"],["Collections","backend","blocks","#3178c6"],
+  ["PostgreSQL","backend","postgresql","#336791"],["MySQL","backend","database","#00758f"],["MongoDB","backend","mongodb","#47a248"],["AWS","tools","cloud","#232f3e"],
+  ["OCI","tools","cloud","#c74634"],["Git","tools","git-branch","#f05032"],["GitHub","tools","github","#24292e"],["Linux","tools","terminal","#000"],
+  ["Power Query","tools","grid-3x3","#217346"],["Requirements Gathering","tools","clipboard-check","#7952b3"],["Data Integration","backend","zap","#0db7ed"],["HTML","frontend","html","#e34f26"],
+  ["CSS","frontend","css","#1572b6"],["React","frontend","react","#20232a"],["Responsive Design","frontend","smartphone","#0081cb"],["UI Development","frontend","palette","#7952b3"]
+].map(([name, category, glyph, background]) => ({name, category, glyph, background}));
 
 const experienceData = {
   work: [
@@ -76,15 +94,16 @@ const experienceData = {
   ]
 };
 const folders = [
-  {id:"work", label:"Work Experience", icon:"▰"},
-  {id:"achievements", label:"Achievements", icon:"✧"},
-  {id:"education", label:"Academic Education", icon:"▤"}
+  {id:"work", label:"Work Experience", icon:"folder", pill:"Work"},
+  {id:"achievements", label:"Achievements", icon:"trophy", pill:"Achievement"},
+  {id:"education", label:"Academic Education", icon:"graduation-cap", pill:"Education"}
 ];
 
 const app = $("#app");
 const pageNames = ["home","projects","skills","experience","calendar","contact","settings"];
 let selectedProject = 0;
 let projectView = "explorer";
+let explorerOpen = true;
 let projectFilter = "All";
 let skillFilter = "all";
 let skillPage = 0;
@@ -116,7 +135,7 @@ function sourceTemplate(page) {
   return template ? template.innerHTML.trim() : "";
 }
 function updateNav(page) {
-  $$('[data-page]').forEach(link => {
+  $$('a[data-page]').forEach(link => {
     const current = link.dataset.page === page;
     link.classList.toggle("active", current);
     if (current) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
@@ -165,10 +184,9 @@ function render(page = activePage()) {
 }
 function updateDate() {
   const now = new Date();
-  const date = new Intl.DateTimeFormat("en-US", {timeZone:"Asia/Kolkata", weekday:"short", month:"short", day:"numeric"}).format(now);
-  const time = new Intl.DateTimeFormat("en-US", {timeZone:"Asia/Kolkata", hour:"numeric", minute:"2-digit", hour12:true}).format(now);
-  const label = $("#system-date");
-  if (label) label.textContent = date + " · " + time + " IST";
+  const part = options => new Intl.DateTimeFormat("en-US", Object.assign({timeZone:"Asia/Kolkata"}, options)).format(now);
+  $("#system-date").textContent = part({weekday:"short", month:"short", day:"numeric"});
+  $("#system-time").textContent = part({hour:"numeric", minute:"2-digit", hour12:true});
 }
 function stopHeroRoleAnimation() {
   if (heroRoleTimer) window.clearTimeout(heroRoleTimer);
@@ -229,54 +247,47 @@ function mountCalEmbed() {
     window.Cal("init", "sreeramPortfolio", {origin:"https://cal.com"});
     window.__sreeramCalInitialized = true;
   }
-  window.Cal.ns.sreeramPortfolio("inline", {calLink:"m-sreeram-reddy-d4ftjr/15min", elementOrSelector:element, config:{layout:"month_view", theme:document.body.dataset.appearance === "light" ? "light" : "dark"}});
+  window.Cal.ns.sreeramPortfolio("inline", {calLink:"m-sreeram-reddy-d4ftjr/15min", elementOrSelector:element, config:{layout:"month_view", theme:"dark"}});
 }
 
 function renderProjects() {
-  const list = $("#project-file-list");
-  if (list) list.innerHTML = projects.map((project, index) => '<button class="project-file ' + (index === selectedProject ? "active" : "") + '" data-project-index="' + index + '">' + projectFileIcon(project.file) + '<span>' + escapeHTML(project.file) + '</span><span class="file-extension">' + escapeHTML(project.file.split(".").pop().toUpperCase()) + '</span></button>').join("");
   const project = projects[selectedProject];
-  const title = $("#project-window-title");
-  if (title) title.textContent = project.file + " — M Sreeram Reddy";
-  const language = $("#editor-language");
-  if (language) language.textContent = project.file.split(".").pop().toUpperCase();
-  const editor = $("#project-editor");
-  if (editor) editor.innerHTML = '<div class="editor-tabs"><div class="editor-tab">' + projectFileIcon(project.file) + escapeHTML(project.file) + '</div><span class="editor-tab-spacer"></span><button class="editor-more" aria-label="More editor actions">···</button></div><div class="editor-breadcrumb">projects <span>›</span> ' + escapeHTML(project.file) + '</div><div class="project-code"><div class="code-meta"><span>' + escapeHTML(project.category.toUpperCase()) + '</span><span>UTF-8</span></div>' + project.code.map((line, i) => '<div class="code-line"><span class="line-number">' + (i + 1) + '</span><code>' + highlightCodeLine(line) + '</code></div>').join("") + '<div class="project-editor-note">// Explore the repository for source files, documentation, and implementation details.</div></div></div>';
-  const preview = $("#project-preview");
-  if (preview) preview.innerHTML = '<div class="preview-topline"><span>PROJECT PREVIEW</span><button aria-label="Preview options">···</button></div><div class="preview-art art-' + (selectedProject % 6) + '"><span class="art-mark">' + ["◫","◌","✳","⌖","⌁","▥"][selectedProject % 6] + '</span><span class="art-label">' + escapeHTML(project.category.toUpperCase()) + '</span></div><div class="preview-body"><span class="preview-kicker">FEATURED PROJECT</span><h2>' + escapeHTML(project.title) + '</h2><p>' + escapeHTML(project.description) + '</p><div class="preview-stack">' + project.stack.map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div><a class="project-open" href="' + project.url + '" target="_blank" rel="noreferrer">VIEW ON GITHUB <b>↗</b></a></div>';
-  const grid = $("#project-grid-view");
-  if (grid) grid.innerHTML = '<div class="project-grid-toolbar"><div><span class="preview-kicker">REPOSITORY</span><h2>Projects</h2></div><label><span>⌕</span><input type="search" id="project-search" placeholder="Search projects"></label><div class="project-grid-filters">' + ["All","AI & ML","Analytics","Data","Java"].map(filter => '<button class="project-grid-filter ' + (projectFilter === filter ? "active" : "") + '" data-project-filter="' + escapeHTML(filter) + '">' + escapeHTML(filter) + '</button>').join("") + '</div></div><div class="project-cards">' + filteredProjects("").map(projectCard).join("") + '</div>';
-  const window = $(".project-window");
-  if (window) window.dataset.view = projectView;
-  const toolView = $("#project-tool-view");
-  if (toolView) {
-    const toolContent = {
-      source: ["SOURCE CONTROL", "Project repositories", "All portfolio projects are versioned on GitHub.", "Open a project from Explorer to inspect its repository link."],
-      run: ["RUN AND DEBUG", "Project workspace", "These projects are presented as portfolio case studies.", "Choose a project in Explorer to review its tools and implementation notes."],
-      extensions: ["EXTENSIONS", "Data and development tools", "Python · Java · SQL · Power BI · Tableau", "Additional skills and technologies are available in the Skills app."],
-      account: ["ACCOUNTS", "M Sreeram Reddy", "GitHub · sreeram2124", "LinkedIn · m-sreeram-reddy-3820b1261"]
-    }[projectView];
-    toolView.innerHTML = toolContent ? '<div class="tool-view-heading">' + toolContent[0] + '</div><div class="tool-view-content"><span class="tool-view-icon">' + (projectView === "source" ? "⑂" : projectView === "run" ? "▷" : projectView === "extensions" ? "✣" : "◉") + '</span><h2>' + toolContent[1] + '</h2><p>' + toolContent[2] + '</p><small>' + toolContent[3] + '</small></div>' : '';
-  }
-  $$('[data-project-view]').forEach(button => {
-    const selected = button.dataset.projectView === projectView;
-    button.classList.toggle("selected", selected);
-    button.classList.toggle("active", button.classList.contains("activity-button") && selected);
-  });
+  const type = fileType(project.file);
+  const root = $(".project-window");
+  if (!root) return;
+  root.dataset.view = projectView;
+  root.classList.toggle("explorer-open", explorerOpen);
+  $("#project-window-title").textContent = project.file + " — M Sreeram Reddy";
+  $("#editor-language").textContent = type.language;
+  $("#editor-tab").innerHTML = projectFileIcon(project.file) + '<span>' + escapeHTML(project.file) + '</span>' + icon("x", 14);
+  $("#editor-breadcrumb").innerHTML = 'Sreeram-Portfolio' + icon("chevron-right", 12) + 'projects' + icon("chevron-right", 12) + projectFileIcon(project.file, 14) + '<b>' + escapeHTML(project.file) + '</b>';
+  $("#project-file-list").innerHTML = projects.map((item, index) => '<button class="project-file ' + (index === selectedProject ? "active" : "") + '" data-project-index="' + index + '">' + projectFileIcon(item.file) + '<span>' + escapeHTML(item.file) + '</span></button>').join("");
+  $("#project-editor").innerHTML = '<div class="line-numbers" aria-hidden="true">' + Array.from({length:25}, (_, i) => '<span>' + (i + 1) + '</span>').join("") + '</div><div class="project-code">' + projectCode(project) + '</div>';
+  $("#project-preview").innerHTML = '<div class="preview-art art-' + (selectedProject % 6) + '">' + icon(project.icon, 48) + '</div><div class="preview-text"><h2>' + escapeHTML(project.title) + '</h2><p>' + escapeHTML(project.description) + '</p></div><h3>Preview Metadata</h3><dl><div><dt>Type</dt><dd class="meta-type">' + escapeHTML(project.category) + '</dd></div><div><dt>Status</dt><dd class="meta-status">Public on GitHub</dd></div><div><dt>Language</dt><dd>' + type.language + '</dd></div></dl><h3>Technologies</h3><div class="tech-chips">' + project.stack.map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div><a class="project-open" href="' + project.url + '" target="_blank" rel="noreferrer">Launch Project' + icon("external-link", 14) + '</a>';
+  $("#project-grid-view").innerHTML = '<div class="project-grid-toolbar"><h2>Projects</h2><label>' + icon("search", 14) + '<input type="search" id="project-search" placeholder="Search projects" aria-label="Search projects"></label><div class="project-grid-filters">' + ["All","AI & ML","Analytics","Data","Java"].map(filter => '<button class="' + (projectFilter === filter ? "active" : "") + '" data-project-filter="' + escapeHTML(filter) + '">' + escapeHTML(filter) + '</button>').join("") + '</div></div><div class="project-cards">' + filteredProjects("").map(projectCard).join("") + '</div>';
+  const tool = {
+    source: ["git-branch", "Source Control", "All portfolio projects are versioned on GitHub.", "Open a project from Explorer to visit its repository."],
+    run: ["play", "Run and Debug", "These projects are presented as portfolio case studies.", "Choose a project in Explorer to review its tools."],
+    extensions: ["blocks", "Extensions", "Python · Java · SQL · Power BI · Tableau", "More technologies are listed in the Skills app."],
+    account: ["circle-user", "M Sreeram Reddy", "GitHub · sreeram2124", "LinkedIn · m-sreeram-reddy-3820b1261"]
+  }[projectView];
+  $("#project-tool-view").innerHTML = tool ? icon(tool[0], 48) + '<h2>' + tool[1] + '</h2><p>' + tool[2] + '</p><small>' + tool[3] + '</small>' : '';
+  $$('[data-project-view]').forEach(button => button.classList.toggle("active", button.dataset.projectView === projectView));
 }
 function filteredProjects(query) {
   return projects.filter(project => (projectFilter === "All" || project.category === projectFilter) && (project.title + " " + project.description + " " + project.stack.join(" ")).toLowerCase().includes(query.toLowerCase()));
 }
 function projectCard(project) {
   const index = projects.indexOf(project);
-  return '<article class="project-card"><button class="project-card-open" data-project-index="' + index + '"><div class="project-card-art art-' + (index % 6) + '"><span>' + ["◫","◌","✳","⌖","⌁","▥"][index % 6] + '</span><small>' + escapeHTML(project.category.toUpperCase()) + '</small></div><div class="project-card-body"><span class="project-card-file">' + escapeHTML(project.file) + '</span><h3>' + escapeHTML(project.title) + '</h3><p>' + escapeHTML(project.description) + '</p><div class="preview-stack">' + project.stack.slice(0, 4).map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div></div></button><a class="project-card-link" target="_blank" rel="noreferrer" href="' + project.url + '" aria-label="Open ' + escapeHTML(project.title) + ' on GitHub">↗</a></article>';
+  return '<article class="project-card"><button data-project-index="' + index + '"><span class="preview-art art-' + (index % 6) + '">' + icon(project.icon, 36) + '</span><span class="project-card-body"><small>' + projectFileIcon(project.file, 12) + escapeHTML(project.file) + '</small><strong>' + escapeHTML(project.title) + '</strong><span>' + escapeHTML(project.description) + '</span></span></button><a target="_blank" rel="noreferrer" href="' + project.url + '" aria-label="Open ' + escapeHTML(project.title) + ' on GitHub">' + icon("external-link", 14) + '</a></article>';
 }
 
 function renderSkills(query = "", animate = false) {
   const grid = $("#skill-grid");
   if (!grid) return;
+  $$(".skill-filter").forEach(button => button.classList.toggle("active", button.dataset.filter === skillFilter));
   const items = skillItems.filter(skill => (skillFilter === "all" || skill.category === skillFilter) && skill.name.toLowerCase().includes(query.toLowerCase()));
-  const perPage = window.innerWidth < 391 ? 12 : window.innerWidth < 761 ? 15 : window.innerWidth < 1280 ? 18 : 32;
+  const perPage = window.innerWidth < 640 ? 16 : window.innerWidth < 1024 ? 24 : 32;
   const pages = Math.max(1, Math.ceil(items.length / perPage));
   skillPage = Math.min(skillPage, pages - 1);
   if (skillMotionTimer) window.clearTimeout(skillMotionTimer);
@@ -287,7 +298,7 @@ function renderSkills(query = "", animate = false) {
     grid.classList.add("is-transitioning");
     skillMotionTimer = window.setTimeout(() => { grid.classList.remove("is-transitioning"); skillMotionTimer = 0; }, 380);
   }
-  grid.innerHTML = items.slice(skillPage * perPage, (skillPage + 1) * perPage).map(skill => '<button class="skill-icon-card" title="' + escapeHTML(skill.name) + '" aria-label="' + escapeHTML(skill.name) + '"><span class="skill-app-icon skill-' + escapeHTML(skill.category) + '" style="--skill-bg:' + escapeHTML(skill.background) + '"><img src="assets/skills/' + escapeHTML(skill.icon) + '" alt="" loading="lazy"></span><span>' + escapeHTML(skill.name) + '</span></button>').join("");
+  grid.innerHTML = items.slice(skillPage * perPage, (skillPage + 1) * perPage).map(skill => '<div class="skill-icon-card" title="' + escapeHTML(skill.name) + '"><span class="skill-app-icon" style="background:' + skill.background + '">' + (skillGlyphs[skill.glyph] || icon(skill.glyph, 30, skill.glyph === "github" ? "fill" : "")) + '</span><span class="skill-name">' + escapeHTML(skill.name) + '</span></div>').join("") || '<p class="empty-skills">No matching skills</p>';
   const count = $("#skills-page-count");
   if (count) count.textContent = "Page " + (skillPage + 1) + " of " + pages;
   const dots = $("#skill-dots");
@@ -297,19 +308,24 @@ function renderSkills(query = "", animate = false) {
   if (next) next.disabled = skillPage >= pages - 1;
 }
 
+function setExperienceLevel(level) {
+  const root = $(".experience-window");
+  if (root) root.dataset.level = level;
+}
 function renderExperience(animate = false) {
-  const foldersNode = $("#experience-folder-list");
-  if (foldersNode) foldersNode.innerHTML = folders.map(folder => '<button class="experience-folder ' + (experienceFolder === folder.id ? "active" : "") + '" data-exp-folder="' + folder.id + '"><span class="folder-symbol">' + folder.icon + '</span><strong>' + folder.label + '</strong><small>' + experienceData[folder.id].length + '</small></button>').join("");
-  const allEntries = experienceData[experienceFolder] || [];
-  const filtered = allEntries.filter(entry => (entry.title + " " + entry.org + " " + entry.location + " " + entry.body).toLowerCase().includes(experienceQuery.toLowerCase()));
+  const list = $("#experience-record-list"), detail = $("#experience-detail");
+  if (!list || !detail) return;
+  const current = folders.find(folder => folder.id === experienceFolder);
+  $("#experience-folder-list").innerHTML = folders.map(folder => '<button class="experience-folder" data-exp-folder="' + folder.id + '">' + icon(folder.icon, 14) + '<strong>' + folder.label + '</strong><small>' + experienceData[folder.id].length + '</small>' + icon("chevron-right", 14, "row-chevron") + '</button>').join("");
+  $$("[data-exp-folder]").forEach(button => button.classList.toggle("active", button.dataset.expFolder === experienceFolder));
+  const filtered = (experienceData[experienceFolder] || []).filter(entry => (entry.title + " " + entry.org + " " + entry.location + " " + entry.body).toLowerCase().includes(experienceQuery.toLowerCase()));
   selectedExperience = Math.min(selectedExperience, Math.max(0, filtered.length - 1));
-  const list = $("#experience-record-list");
-  if (list) list.innerHTML = '<div class="record-list-heading"><span>' + (folders.find(f => f.id === experienceFolder)?.label || "Recently Deleted") + '</span><small>' + filtered.length + ' items</small></div>' + filtered.map((entry, index) => '<button class="experience-record-row ' + (index === selectedExperience ? "active" : "") + '" data-exp-index="' + index + '"><span class="record-row-icon">' + (entry.kind === "CERTIFICATE" ? "✧" : entry.kind === "ACADEMIC EDUCATION" ? "▤" : "▰") + '</span><span><strong>' + escapeHTML(entry.title) + '</strong><small>' + escapeHTML(entry.org) + ' · ' + escapeHTML(entry.date) + '</small></span><b>›</b></button>').join("") || '<div class="empty-records">No matching items</div>';
+  list.innerHTML = '<header><h2>' + (current ? current.label : "Recently Deleted") + '</h2><span aria-hidden="true">' + icon("plus", 16) + icon("ellipsis", 16) + '</span></header>' + (filtered.map((entry, index) => '<button class="experience-record-row ' + (index === selectedExperience ? "active" : "") + '" data-exp-index="' + index + '"><strong>' + escapeHTML(entry.title) + '</strong><span>' + escapeHTML(entry.date) + '</span><span>' + escapeHTML(entry.org) + '</span><small>' + escapeHTML(entry.location) + '</small></button>').join("") || '<p class="empty-records">No items</p>');
   const selected = filtered[selectedExperience];
-  const detail = $("#experience-detail");
-  if (!detail) return;
-  if (!selected) detail.innerHTML = '<div class="empty-detail"><span>▤</span><strong>Recently Deleted</strong><p>There are no items in Recently Deleted.</p></div>';
-  else detail.innerHTML = '<div class="experience-detail-actions"><button title="Share" aria-label="Share">↗</button><button title="More options" aria-label="More options">···</button></div><div class="detail-document-icon">' + (selected.kind === "CERTIFICATE" ? "✧" : selected.kind === "ACADEMIC EDUCATION" ? "▤" : "▰") + '</div><span class="detail-kind">' + escapeHTML(selected.kind) + '</span><h1>' + escapeHTML(selected.title) + '</h1><div class="detail-org">' + escapeHTML(selected.org) + '</div><div class="detail-meta"><span>⌖ &nbsp;' + escapeHTML(selected.location) + '</span><span>◷ &nbsp;' + escapeHTML(selected.date) + '</span></div><p class="detail-description">' + escapeHTML(selected.body) + '</p><h2>KEY HIGHLIGHTS</h2><ul>' + selected.highlights.map(text => '<li>' + escapeHTML(text) + '</li>').join("") + '</ul><div class="record-tags">' + selected.tags.map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div>';
+  detail.innerHTML = '<div class="detail-toolbar" aria-hidden="true">' + ["share-2","table","list","circle-check"].map(name => icon(name, 16)).join("") + '</div>' + (selected
+    ? '<div class="detail-body"><span class="detail-pill">' + current.pill + ' · ' + escapeHTML(selected.date) + '</span><h1>' + escapeHTML(selected.title) + '</h1><div class="detail-org">' + escapeHTML(selected.org) + '</div><div class="detail-meta">' + icon("map-pin", 14) + '<span>' + escapeHTML(selected.location) + '</span><i></i><span>' + escapeHTML(selected.kind[0] + selected.kind.slice(1).toLowerCase()) + '</span></div><p class="detail-description">' + escapeHTML(selected.body) + '</p><h4>Key Highlights</h4><div class="highlight-list">' + selected.highlights.map(text => '<div>' + '<span>' + icon("circle-check", 12) + '</span><p>' + escapeHTML(text) + '</p></div>').join("") + '</div><div class="tech-chips">' + selected.tags.map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div></div>'
+    : '<div class="empty-detail">' + icon(current ? "search" : "trash-2", 40) + '<strong>' + (current ? "No matching items" : "Recently Deleted") + '</strong><p>' + (current ? "Try a different search." : "There are no items in Recently Deleted.") + '</p></div>');
+  detail.scrollTop = 0;
   if (animate && list) {
     if (experienceMotionTimer) window.clearTimeout(experienceMotionTimer);
     list.classList.remove("is-switching");
@@ -382,6 +398,7 @@ function applyTextSize(animate = false) {
     if (!textOriginalInlineSizes.has(element)) textOriginalInlineSizes.set(element, element.style.fontSize);
     element.style.fontSize = textOriginalInlineSizes.get(element);
   });
+  if (scale === 1 && !animate) return;
   targets.forEach(element => {
     const base = Number.parseFloat(getComputedStyle(element).fontSize);
     textBaseSizes.set(element, Number.isFinite(base) ? base : 16);
@@ -430,15 +447,16 @@ function renderSettingsPanel(section) {
   settingsSection = section;
   localStorage.setItem("portfolio-settings-tab", section);
   $$('[data-settings-tab]').forEach(button => button.classList.toggle("active", button.dataset.settingsTab === section));
-  let body = "";
+  const saved = document.body.dataset;
+  const pressed = selected => (selected ? 'selected" aria-pressed="true"' : '" aria-pressed="false"');
+  const layout = (title, label, help, content) => '<header><h1>' + title + '</h1></header><div class="settings-panel-body"><h3>' + label + '</h3><p>' + help + '</p>' + content + '</div>';
   if (section === "background") {
-    body = '<div class="settings-panel-heading"><h1>Background</h1><p>Choose a wallpaper for your desktop.</p></div><div class="settings-panel-body"><span class="settings-section-label">DESKTOP WALLPAPER</span><p class="settings-help">Select a high-resolution background for your desktop.</p><div class="wallpaper-grid">' + wallpapers.map(w => '<button class="wallpaper-choice ' + (document.body.dataset.wallpaper === w.id ? "selected" : "") + '" data-wallpaper-choice="' + w.id + '" aria-pressed="' + (document.body.dataset.wallpaper === w.id) + '"><span class="wallpaper-swatch" style="background-image:url(\'' + w.image + '\')"></span><span>' + w.name + '</span></button>').join("") + '</div></div>';
-  } else if (section === "appearance") {
-    body = '<div class="settings-panel-heading"><h1>Appearance</h1><p>Choose how your workspace looks.</p></div><div class="settings-panel-body"><span class="settings-section-label">THEME MODE</span><p class="settings-help">Choose between light and dark system appearance.</p><div class="appearance-options">' + ["light","dark"].map(mode => '<button class="appearance-choice ' + (document.body.dataset.appearance === mode ? "selected" : "") + '" data-appearance-choice="' + mode + '" aria-pressed="' + (document.body.dataset.appearance === mode) + '"><span class="appearance-preview appearance-' + mode + '"></span><strong>' + mode[0].toUpperCase() + mode.slice(1) + '</strong></button>').join("") + '</div></div>';
+    panel.innerHTML = layout("Background", "Desktop Wallpaper", "Select a high-resolution background for your desktop.", '<div class="wallpaper-grid">' + wallpapers.map(w => '<button class="wallpaper-choice ' + pressed(saved.wallpaper === w.id) + ' data-wallpaper-choice="' + w.id + '" style="background-image:url(\'' + w.image + '\')"><span>' + w.name + '</span></button>').join("") + '</div>');
+  } else if (section === "typography") {
+    panel.innerHTML = layout("Typography", "Text Size", "Adjust the system-wide font size for better readability.", '<div class="text-size-card"><div class="text-size-options">' + [["small","Small"],["medium","Medium"],["large","Large"],["extra-large","Extra Large"]].map(([size, label]) => '<button class="text-size-choice size-' + size + ' ' + pressed(saved.textSize === size) + ' data-text-size="' + size + '"><strong>AA</strong><small>' + label + '</small></button>').join("") + '</div><div class="typography-sample"><span>"The quick brown fox jumps over the lazy dog."</span><small>Preview Text</small></div></div>');
   } else {
-    body = '<div class="settings-panel-heading"><h1>Typography</h1><p>Adjust the interface text size.</p></div><div class="settings-panel-body"><span class="settings-section-label">TEXT SIZE</span><p class="settings-help">Choose a comfortable text size for your workspace.</p><div class="text-size-options">' + ["small","medium","large","extra-large"].map((size, i) => '<button class="text-size-choice size-' + size + ' ' + (document.body.dataset.textSize === size ? "selected" : "") + '" data-text-size="' + size + '" aria-pressed="' + (document.body.dataset.textSize === size) + '"><strong>AA</strong><small>' + ["SMALL","MEDIUM","LARGE","EXTRA LARGE"][i] + '</small></button>').join("") + '</div><div class="typography-sample"><span>The quick brown fox jumps over the lazy dog.</span><small>PREVIEW TEXT</small></div></div>';
+    panel.innerHTML = layout("Appearance", "Theme Mode", "Choose between light and dark system appearance.", '<div class="appearance-options">' + [["light","sun"],["dark","moon"]].map(([mode, glyph]) => '<button class="appearance-choice ' + pressed(saved.appearance === mode) + ' data-appearance-choice="' + mode + '"><span class="appearance-preview appearance-' + mode + '">' + icon(glyph, 40) + '</span><strong>' + mode[0].toUpperCase() + mode.slice(1) + '</strong></button>').join("") + '</div>');
   }
-  panel.innerHTML = body;
   applyTextSize();
 }
 function initSettings() {
@@ -475,30 +493,15 @@ function askBot(question) {
 function toggleChat(open) {
   const chat = $("#chat-window");
   const launcher = $("#chat-launcher");
-  if (chatCloseTimer) window.clearTimeout(chatCloseTimer);
-  if (open) {
-    chat.classList.remove("closing");
-    chat.classList.add("open");
-    chat.dataset.windowState = "open";
-    chat.setAttribute("aria-hidden", "false");
-    launcher.classList.remove("is-closing");
-    launcher.setAttribute("aria-expanded", "true");
-    $("#chat-close-floating").classList.add("visible");
-    $("#chat-input").focus();
-    return;
-  }
-  if (!chat.classList.contains("open")) return;
-  chat.classList.remove("open");
-  chat.classList.add("closing");
-  chat.setAttribute("aria-hidden", "true");
-  launcher.classList.add("is-closing");
-  launcher.setAttribute("aria-expanded", "false");
-  $("#chat-close-floating").classList.remove("visible");
-  chatCloseTimer = window.setTimeout(() => {
-    chat.classList.remove("closing");
-    launcher.classList.remove("is-closing");
-    chatCloseTimer = 0;
-  }, 240);
+  if (!open && !chat.classList.contains("open")) return;
+  chat.classList.toggle("open", open);
+  chat.setAttribute("aria-hidden", String(!open));
+  launcher.setAttribute("aria-expanded", String(open));
+  if (open) $("#chat-input").focus(); else launcher.focus({preventScroll:true});
+}
+function toggleTrash(open) {
+  $("#trash-panel").classList.toggle("open", open);
+  $("#trash-panel").setAttribute("aria-hidden", String(!open));
 }
 function showToast(message) {
   const toast = $("#toast");
@@ -512,13 +515,11 @@ function showToast(message) {
 window.addEventListener("hashchange", () => render());
 window.addEventListener("resize", () => { applyTextSize(); if (activePage() === "skills") renderSkills($("#skill-search")?.value || ""); });
 $("#chat-launcher").addEventListener("click", () => toggleChat(!$("#chat-window").classList.contains("open")));
-$("#chat-close-floating").addEventListener("click", () => toggleChat(false));
 $("#chat-form").addEventListener("submit", event => { event.preventDefault(); const input = $("#chat-input"); askBot(input.value); input.value = ""; });
-document.addEventListener("keydown", event => { if (event.key === "Escape") { toggleChat(false); $("#trash-panel").classList.remove("open"); } });
+document.addEventListener("keydown", event => { if (event.key === "Escape") { toggleChat(false); toggleTrash(false); } });
 $("#mobile-menu").addEventListener("click", event => { const links = $("#mobile-links"); const open = !links.classList.contains("open"); links.classList.toggle("open", open); event.currentTarget.setAttribute("aria-expanded", String(open)); });
-$("#profile-shortcut").addEventListener("click", event => { event.preventDefault(); location.hash = "#home"; });
-$("#trash-shortcut").addEventListener("click", () => { $("#trash-panel").classList.add("open"); $("#trash-panel").setAttribute("aria-hidden", "false"); });
-$("#trash-close").addEventListener("click", () => { $("#trash-panel").classList.remove("open"); $("#trash-panel").setAttribute("aria-hidden", "true"); });
+$("#trash-shortcut").addEventListener("click", () => toggleTrash(!$("#trash-panel").classList.contains("open")));
+$("#trash-close").addEventListener("click", () => toggleTrash(false));
 document.addEventListener("click", event => {
   const chatControl = event.target.closest("[data-chat-control]");
   if (chatControl) {
@@ -526,14 +527,12 @@ document.addEventListener("click", event => {
     if (action === "expand") {
       const expanded = $("#chat-window").classList.toggle("expanded");
       chatControl.setAttribute("aria-pressed", String(expanded));
-    } else {
-      const chat = $("#chat-window");
-      chat.dataset.windowState = action === "minimize" ? "minimized" : "closed";
-      toggleChat(false);
-    }
+    } else toggleChat(false);
     return;
   }
-  const pageLink = event.target.closest("[data-page]");
+  const settingsShortcut = event.target.closest("[data-open-settings]");
+  if (settingsShortcut) settingsSection = settingsShortcut.dataset.openSettings;
+  const pageLink = event.target.closest("a[data-page]");
   if (pageLink && app.classList.contains("is-minimized")) {
     if (pageLink.dataset.page === app.dataset.page) {
       event.preventDefault();
@@ -556,31 +555,33 @@ document.addEventListener("click", event => {
     return;
   }
   const project = event.target.closest("[data-project-index]");
-  if (project && activePage() === "projects") { selectedProject = Number(project.dataset.projectIndex); if (projectView === "grid") projectView = "explorer"; renderProjects(); return; }
+  if (project && activePage() === "projects") { selectedProject = Number(project.dataset.projectIndex); projectView = "explorer"; explorerOpen = false; renderProjects(); return; }
+  if (event.target.closest("[data-explorer-close]")) { explorerOpen = false; renderProjects(); return; }
   const view = event.target.closest("[data-project-view]");
-  if (view && activePage() === "projects") { projectView = view.dataset.projectView; renderProjects(); return; }
+  if (view && activePage() === "projects") { explorerOpen = view.dataset.projectView !== "explorer" || projectView !== "explorer" || !explorerOpen; projectView = view.dataset.projectView; renderProjects(); return; }
   const filter = event.target.closest("[data-project-filter]");
   if (filter && activePage() === "projects") { projectFilter = filter.dataset.projectFilter; renderProjects(); return; }
   const skillCategory = event.target.closest("[data-filter]");
-  if (skillCategory && activePage() === "skills") { skillFilter = skillCategory.dataset.filter; skillPage = 0; skillPageDirection = 0; $$(".skill-filter").forEach(button => button.classList.toggle("active", button === skillCategory)); renderSkills($("#skill-search").value, true); return; }
+  if (skillCategory && activePage() === "skills") { skillFilter = skillCategory.dataset.filter; skillPage = 0; skillPageDirection = 0; renderSkills($("#skill-search").value, true); return; }
   const skillPageButton = event.target.closest("[data-skill-page]");
   if (skillPageButton && activePage() === "skills") { const targetPage = Number(skillPageButton.dataset.skillPage); skillPageDirection = Math.sign(targetPage - skillPage) || 1; skillPage = targetPage; renderSkills($("#skill-search").value, true); return; }
   const step = event.target.closest("[data-page-step]");
   if (step && activePage() === "skills") { skillPageDirection = Number(step.dataset.pageStep); skillPage += skillPageDirection; renderSkills($("#skill-search").value, true); return; }
   const folder = event.target.closest("[data-exp-folder]");
-  if (folder && activePage() === "experience") { experienceFolder = folder.dataset.expFolder; selectedExperience = 0; renderExperience(true); return; }
+  if (folder && activePage() === "experience") { experienceFolder = folder.dataset.expFolder; selectedExperience = 0; setExperienceLevel("records"); renderExperience(true); return; }
   const record = event.target.closest("[data-exp-index]");
-  if (record && activePage() === "experience") { selectedExperience = Number(record.dataset.expIndex); renderExperience(true); return; }
+  if (record && activePage() === "experience") { selectedExperience = Number(record.dataset.expIndex); setExperienceLevel("detail"); renderExperience(true); return; }
+  if (event.target.closest("[data-exp-back]")) { setExperienceLevel($(".experience-window").dataset.level === "detail" ? "records" : "folders"); return; }
   const settingsTab = event.target.closest("[data-settings-tab]");
   if (settingsTab && activePage() === "settings") { renderSettingsPanel(settingsTab.dataset.settingsTab); return; }
   const wallpaper = event.target.closest("[data-wallpaper-choice]");
   if (wallpaper && activePage() === "settings") { localStorage.setItem("portfolio-wallpaper", wallpaper.dataset.wallpaperChoice); applyWallpaper(wallpaper.dataset.wallpaperChoice); renderSettingsPanel("background"); return; }
   const appearance = event.target.closest("[data-appearance-choice]");
   if (appearance && activePage() === "settings") { localStorage.setItem("portfolio-appearance", appearance.dataset.appearanceChoice); applySettings(); renderSettingsPanel("appearance"); return; }
-  const textSize = event.target.closest("[data-text-size]");
+  const textSize = event.target.closest("button[data-text-size]");
   if (textSize && activePage() === "settings") {
     localStorage.setItem("portfolio-text-size", textSize.dataset.textSize);
-    $$('[data-text-size]').forEach(button => { const selected = button.dataset.textSize === textSize.dataset.textSize; button.classList.toggle("selected", selected); button.setAttribute("aria-pressed", String(selected)); });
+    $$('button[data-text-size]').forEach(button => { const selected = button.dataset.textSize === textSize.dataset.textSize; button.classList.toggle("selected", selected); button.setAttribute("aria-pressed", String(selected)); });
     applyTextSize(true);
     return;
   }

@@ -683,4 +683,7 @@ body.text-size-transition *{transition:font-size .3s ease!important}
 .calendar-main footer a{text-decoration:underline;text-underline-offset:2px}
 .no-script{max-width:560px;margin:0 auto;padding:32px;border-radius:24px;background:#1c1c1e;color:#fff}
 .no-script a{color:#5eb0ff;text-decoration:underline}
+.bot-message,.user-message{white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-note{margin-top:-6px;padding:0 16px 10px;background:var(--surface);color:var(--text-3);font-size:10px;line-height:14px;text-align:center}
+.chat-form.is-busy button{opacity:.5;cursor:progress}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

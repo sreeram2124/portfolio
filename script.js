@@ -519,10 +519,31 @@ function addChatMessage(text, type) {
   messages.appendChild(node);
   messages.scrollTop = messages.scrollHeight;
 }
-function askBot(question) {
-  const text = question.trim();
-  if (!text) return;
+const chatApi = (location.origin === "https://m-sreeram-reddy.vercel.app" ? "" : "https://m-sreeram-reddy.vercel.app") + "/api/chat";
+const chatHistory = [];
+let chatBusy = false;
+let chatAiReady = true;
+// Real AI answer from the server; null means "use a prepared answer instead".
+async function aiAnswer() {
+  if (!chatAiReady) return null;
+  try {
+    const response = await fetch(chatApi, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({messages:chatHistory.slice(-7)}), signal:AbortSignal.timeout(22000)});
+    const data = await response.json();
+    if (data.error === "not_configured" || data.error === "forbidden") chatAiReady = false;
+    if (data.error === "slow_down") return "You're asking faster than I can answer. Please wait a minute and try again.";
+    if (!response.ok || !data.answer) return null;
+    const email = $("#contact-template").innerHTML.match(/mailto:([^"]+)/)?.[1] || "";
+    return data.answer.replace(/\{\{EMAIL\}\}/g, email).replace(/\*\*/g, "").replace(/^\s*\*\s/gm, "- ");
+  } catch {
+    return null;
+  }
+}
+async function askBot(question) {
+  const text = question.trim().slice(0, 500);
+  if (!text || chatBusy) return false;
+  chatBusy = true;
   addChatMessage(text, "user");
+  chatHistory.push({role:"user", text});
   const messages = $("#chat-messages");
   const typing = document.createElement("div");
   typing.className = "bot-message typing";
@@ -530,7 +551,16 @@ function askBot(question) {
   typing.innerHTML = "<i></i><i></i><i></i>";
   messages.appendChild(typing);
   messages.scrollTop = messages.scrollHeight;
-  window.setTimeout(() => { typing.remove(); addChatMessage(botAnswer(text), "bot"); }, 750);
+  $("#chat-form").classList.add("is-busy");
+  const pause = new Promise(resolve => window.setTimeout(resolve, 600));
+  const answer = await aiAnswer() || botAnswer(text);
+  await pause;
+  typing.remove();
+  addChatMessage(answer, "bot");
+  chatHistory.push({role:"bot", text:answer});
+  chatBusy = false;
+  $("#chat-form").classList.remove("is-busy");
+  return true;
 }
 function toggleChat(open, minimized = false) {
   const chat = $("#chat-window");
@@ -560,7 +590,7 @@ function showToast(message) {
 window.addEventListener("hashchange", () => render());
 window.addEventListener("resize", () => { applyTextSize(); if (activePage() === "skills") renderSkills($("#skill-search")?.value || ""); });
 $("#chat-launcher").addEventListener("click", () => toggleChat(!$("#chat-window").classList.contains("open")));
-$("#chat-form").addEventListener("submit", event => { event.preventDefault(); const input = $("#chat-input"); askBot(input.value); input.value = ""; });
+$("#chat-form").addEventListener("submit", event => { event.preventDefault(); const input = $("#chat-input"); if (chatBusy) return; askBot(input.value); input.value = ""; });
 document.addEventListener("keydown", event => { if (event.key === "Escape") { toggleChat(false); toggleTrash(false); } });
 $("#mobile-menu").addEventListener("click", event => { const links = $("#mobile-links"); const open = !links.classList.contains("open"); links.classList.toggle("open", open); event.currentTarget.setAttribute("aria-expanded", String(open)); });
 $("#trash-shortcut").addEventListener("click", () => toggleTrash(!$("#trash-panel").classList.contains("open")));

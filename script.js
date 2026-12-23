@@ -141,6 +141,21 @@ function updateNav(page) {
     if (current) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
   });
 }
+let enterTimer = 0;
+// Number each element among its siblings so CSS can animate them in sequence.
+function stagger(root = app) {
+  $$("*", root).forEach(node => {
+    if (node.closest("svg")) return;
+    let index = 0, sibling = node;
+    while ((sibling = sibling.previousElementSibling)) index += 1;
+    node.style.setProperty("--i", Math.min(index, 40));
+  });
+}
+function playEntrance() {
+  window.clearTimeout(enterTimer);
+  app.classList.add("page-entering");
+  enterTimer = window.setTimeout(() => app.classList.remove("page-entering"), 1500);
+}
 function renderPage(page) {
   stopHeroRoleAnimation();
   window.scrollTo(0, 0);
@@ -150,8 +165,6 @@ function renderPage(page) {
   app.classList.remove("is-minimized", "page-minimizing");
   app.classList.remove("page-exiting", "page-minimizing", "page-entering", "is-maximized");
   $$('.dock-link').forEach(link => link.classList.remove("is-minimized"));
-  requestAnimationFrame(() => app.classList.add("page-entering"));
-  window.setTimeout(() => app.classList.remove("page-entering"), 480);
   updateNav(page);
   document.title = (page[0].toUpperCase() + page.slice(1)) + " — M Sreeram Reddy";
   if (page === "projects") renderProjects();
@@ -160,6 +173,8 @@ function renderPage(page) {
   if (page === "settings") initSettings();
   if (page === "calendar") mountCalEmbed();
   if (page === "home") startHeroRoleAnimation();
+  stagger();
+  playEntrance();
   applyTextSize();
   updateDate();
   $("#mobile-links").classList.remove("open");
@@ -177,7 +192,7 @@ function render(page = activePage()) {
     renderTimer = window.setTimeout(() => {
       renderTimer = 0;
       renderPage(page);
-    }, 190);
+    }, 300);
     return;
   }
   renderPage(page);
@@ -196,29 +211,19 @@ function startHeroRoleAnimation() {
   stopHeroRoleAnimation();
   const roleNode = $("#hero-role-text");
   if (!roleNode || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let roleIndex = 0;
-  let position = heroRoles[0].length;
-  let deleting = false;
+  let roleIndex = 0, position = 0, deleting = false;
+  roleNode.textContent = "";
   const step = () => {
     if (!roleNode.isConnected) return;
     const role = heroRoles[roleIndex];
-    if (deleting) {
-      position -= 1;
-      roleNode.textContent = role.slice(0, Math.max(position, 0));
-      if (position <= 0) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % heroRoles.length;
-        heroRoleTimer = window.setTimeout(step, 180);
-      } else heroRoleTimer = window.setTimeout(step, 54);
-      return;
-    }
-    const nextRole = heroRoles[roleIndex];
-    position += 1;
-    roleNode.textContent = nextRole.slice(0, position);
-    if (position >= nextRole.length) heroRoleTimer = window.setTimeout(() => { deleting = true; step(); }, 1750);
-    else heroRoleTimer = window.setTimeout(step, 82);
+    let delay = deleting ? 50 : 100;
+    position += deleting ? -1 : 1;
+    roleNode.textContent = role.slice(0, position);
+    if (!deleting && position === role.length) { deleting = true; delay = 2000; }
+    else if (deleting && position === 0) { deleting = false; roleIndex = (roleIndex + 1) % heroRoles.length; delay = 500; }
+    heroRoleTimer = window.setTimeout(step, delay);
   };
-  heroRoleTimer = window.setTimeout(() => { deleting = true; step(); }, 2050);
+  heroRoleTimer = window.setTimeout(step, 500);
 }
 function mountCalEmbed() {
   const element = $("#cal-embed");
@@ -273,6 +278,7 @@ function renderProjects() {
   }[projectView];
   $("#project-tool-view").innerHTML = tool ? icon(tool[0], 48) + '<h2>' + tool[1] + '</h2><p>' + tool[2] + '</p><small>' + tool[3] + '</small>' : '';
   $$('[data-project-view]').forEach(button => button.classList.toggle("active", button.dataset.projectView === projectView));
+  stagger(root);
 }
 function filteredProjects(query) {
   return projects.filter(project => (projectFilter === "All" || project.category === projectFilter) && (project.title + " " + project.description + " " + project.stack.join(" ")).toLowerCase().includes(query.toLowerCase()));
@@ -290,15 +296,22 @@ function renderSkills(query = "", animate = false) {
   const perPage = window.innerWidth < 640 ? 16 : window.innerWidth < 1024 ? 24 : 32;
   const pages = Math.max(1, Math.ceil(items.length / perPage));
   skillPage = Math.min(skillPage, pages - 1);
-  if (skillMotionTimer) window.clearTimeout(skillMotionTimer);
-  grid.classList.remove("is-transitioning");
+  window.clearTimeout(skillMotionTimer);
+  grid.classList.remove("is-transitioning", "is-leaving");
   grid.dataset.motion = skillPageDirection === 0 ? "filter" : skillPageDirection < 0 ? "previous" : "next";
-  if (animate) {
+  const swap = () => {
+    grid.classList.remove("is-leaving");
+    grid.innerHTML = items.slice(skillPage * perPage, (skillPage + 1) * perPage).map(skill => '<div class="skill-icon-card" title="' + escapeHTML(skill.name) + '"><span class="skill-app-icon" style="background:' + skill.background + '">' + (skillGlyphs[skill.glyph] || icon(skill.glyph, 30, skill.glyph === "github" ? "fill" : "")) + '</span><span class="skill-name">' + escapeHTML(skill.name) + '</span></div>').join("") || '<p class="empty-skills">No matching skills</p>';
+    stagger(grid);
+    if (!animate) return;
     void grid.offsetWidth;
     grid.classList.add("is-transitioning");
-    skillMotionTimer = window.setTimeout(() => { grid.classList.remove("is-transitioning"); skillMotionTimer = 0; }, 380);
-  }
-  grid.innerHTML = items.slice(skillPage * perPage, (skillPage + 1) * perPage).map(skill => '<div class="skill-icon-card" title="' + escapeHTML(skill.name) + '"><span class="skill-app-icon" style="background:' + skill.background + '">' + (skillGlyphs[skill.glyph] || icon(skill.glyph, 30, skill.glyph === "github" ? "fill" : "")) + '</span><span class="skill-name">' + escapeHTML(skill.name) + '</span></div>').join("") || '<p class="empty-skills">No matching skills</p>';
+    skillMotionTimer = window.setTimeout(() => grid.classList.remove("is-transitioning"), 900);
+  };
+  if (animate && skillPageDirection !== 0) {
+    grid.classList.add("is-leaving");
+    skillMotionTimer = window.setTimeout(swap, 200);
+  } else swap();
   const count = $("#skills-page-count");
   if (count) count.textContent = "Page " + (skillPage + 1) + " of " + pages;
   const dots = $("#skill-dots");
@@ -310,7 +323,10 @@ function renderSkills(query = "", animate = false) {
 
 function setExperienceLevel(level) {
   const root = $(".experience-window");
-  if (root) root.dataset.level = level;
+  if (!root) return;
+  const order = ["folders","records","detail"];
+  root.dataset.dir = order.indexOf(level) < order.indexOf(root.dataset.level) ? "back" : "forward";
+  root.dataset.level = level;
 }
 function renderExperience(animate = false) {
   const list = $("#experience-record-list"), detail = $("#experience-detail");
@@ -326,6 +342,8 @@ function renderExperience(animate = false) {
     ? '<div class="detail-body"><span class="detail-pill">' + current.pill + ' · ' + escapeHTML(selected.date) + '</span><h1>' + escapeHTML(selected.title) + '</h1><div class="detail-org">' + escapeHTML(selected.org) + '</div><div class="detail-meta">' + icon("map-pin", 14) + '<span>' + escapeHTML(selected.location) + '</span><i></i><span>' + escapeHTML(selected.kind[0] + selected.kind.slice(1).toLowerCase()) + '</span></div><p class="detail-description">' + escapeHTML(selected.body) + '</p><h4>Key Highlights</h4><div class="highlight-list">' + selected.highlights.map(text => '<div>' + '<span>' + icon("circle-check", 12) + '</span><p>' + escapeHTML(text) + '</p></div>').join("") + '</div><div class="tech-chips">' + selected.tags.map(tag => '<span>' + escapeHTML(tag) + '</span>').join("") + '</div></div>'
     : '<div class="empty-detail">' + icon(current ? "search" : "trash-2", 40) + '<strong>' + (current ? "No matching items" : "Recently Deleted") + '</strong><p>' + (current ? "Try a different search." : "There are no items in Recently Deleted.") + '</p></div>');
   detail.scrollTop = 0;
+  stagger(list);
+  stagger(detail);
   if (animate && list) {
     if (experienceMotionTimer) window.clearTimeout(experienceMotionTimer);
     list.classList.remove("is-switching");
@@ -337,7 +355,7 @@ function renderExperience(animate = false) {
       list.classList.remove("is-switching");
       detail.classList.remove("is-switching");
       experienceMotionTimer = 0;
-    }, 340);
+    }, 1000);
   }
 }
 
@@ -438,8 +456,7 @@ function restoreMinimizedApp() {
   app.classList.remove("is-minimized", "page-minimizing", "page-exiting");
   app.removeAttribute("aria-hidden");
   $$('.dock-link').forEach(link => link.classList.remove("is-minimized"));
-  app.classList.add("page-entering");
-  window.setTimeout(() => app.classList.remove("page-entering"), 480);
+  playEntrance();
 }
 function renderSettingsPanel(section) {
   const panel = $("#settings-panel");
@@ -457,6 +474,7 @@ function renderSettingsPanel(section) {
   } else {
     panel.innerHTML = layout("Appearance", "Theme Mode", "Choose between light and dark system appearance.", '<div class="appearance-options">' + [["light","sun"],["dark","moon"]].map(([mode, glyph]) => '<button class="appearance-choice ' + pressed(saved.appearance === mode) + ' data-appearance-choice="' + mode + '"><span class="appearance-preview appearance-' + mode + '">' + icon(glyph, 40) + '</span><strong>' + mode[0].toUpperCase() + mode.slice(1) + '</strong></button>').join("") + '</div>');
   }
+  stagger(panel);
   applyTextSize();
 }
 function initSettings() {
@@ -488,13 +506,23 @@ function askBot(question) {
   const text = question.trim();
   if (!text) return;
   addChatMessage(text, "user");
-  window.setTimeout(() => addChatMessage(botAnswer(text), "bot"), 260);
+  const messages = $("#chat-messages");
+  const typing = document.createElement("div");
+  typing.className = "bot-message typing";
+  typing.setAttribute("aria-label", "Typing");
+  typing.innerHTML = "<i></i><i></i><i></i>";
+  messages.appendChild(typing);
+  messages.scrollTop = messages.scrollHeight;
+  window.setTimeout(() => { typing.remove(); addChatMessage(botAnswer(text), "bot"); }, 750);
 }
-function toggleChat(open) {
+function toggleChat(open, minimized = false) {
   const chat = $("#chat-window");
   const launcher = $("#chat-launcher");
   if (!open && !chat.classList.contains("open")) return;
   chat.classList.toggle("open", open);
+  chat.classList.toggle("minimized", !open && minimized);
+  launcher.classList.toggle("has-minimized", !open && minimized);
+  $(".tip", launcher).textContent = minimized && !open ? "Restore Chat" : "Chat with AI";
   chat.setAttribute("aria-hidden", String(!open));
   launcher.setAttribute("aria-expanded", String(open));
   if (open) $("#chat-input").focus(); else launcher.focus({preventScroll:true});
@@ -527,7 +555,7 @@ document.addEventListener("click", event => {
     if (action === "expand") {
       const expanded = $("#chat-window").classList.toggle("expanded");
       chatControl.setAttribute("aria-pressed", String(expanded));
-    } else toggleChat(false);
+    } else toggleChat(false, action === "minimize");
     return;
   }
   const settingsShortcut = event.target.closest("[data-open-settings]");
@@ -548,6 +576,10 @@ document.addEventListener("click", event => {
     const action = windowControl.dataset.windowAction;
     if (action === "maximize") {
       const maximized = app.classList.toggle("is-maximized");
+      app.classList.remove("just-resized", "page-entering");
+      void app.offsetWidth;
+      app.classList.add("just-resized");
+      window.setTimeout(() => app.classList.remove("just-resized"), 420);
       windowControl.setAttribute("aria-pressed", String(maximized));
     } else if (action === "minimize") minimizeApp();
     else if (activePage() === "home") showToast("Home is your desktop.");
@@ -555,10 +587,20 @@ document.addEventListener("click", event => {
     return;
   }
   const project = event.target.closest("[data-project-index]");
-  if (project && activePage() === "projects") { selectedProject = Number(project.dataset.projectIndex); projectView = "explorer"; explorerOpen = false; renderProjects(); return; }
+  if (project && activePage() === "projects") { selectedProject = Number(project.dataset.projectIndex); projectView = "explorer"; explorerOpen = window.innerWidth >= 768; renderProjects(); return; }
   if (event.target.closest("[data-explorer-close]")) { explorerOpen = false; renderProjects(); return; }
   const view = event.target.closest("[data-project-view]");
-  if (view && activePage() === "projects") { explorerOpen = view.dataset.projectView !== "explorer" || projectView !== "explorer" || !explorerOpen; projectView = view.dataset.projectView; renderProjects(); return; }
+  if (view && activePage() === "projects") {
+    if (view.dataset.projectView === "explorer" && projectView === "explorer") {
+      explorerOpen = !explorerOpen;
+      $(".project-window").classList.toggle("explorer-open", explorerOpen);
+      return;
+    }
+    projectView = view.dataset.projectView;
+    if (projectView === "explorer") explorerOpen = true;
+    renderProjects();
+    return;
+  }
   const filter = event.target.closest("[data-project-filter]");
   if (filter && activePage() === "projects") { projectFilter = filter.dataset.projectFilter; renderProjects(); return; }
   const skillCategory = event.target.closest("[data-filter]");
@@ -593,6 +635,26 @@ document.addEventListener("input", event => {
   if (event.target.id === "experience-search") { experienceQuery = event.target.value; selectedExperience = 0; renderExperience(); const search = $("#experience-search"); if (search) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); } }
   if (event.target.id === "project-search") { const grid = $("#project-grid-view"); const cards = $(".project-cards", grid); if (cards) cards.innerHTML = filteredProjects(event.target.value).map(projectCard).join(""); const search = $("#project-search"); if (search) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); } }
 });
+// Drag a window by its title bar, keeping part of it within reach.
+document.addEventListener("pointerdown", event => {
+  const bar = event.target.closest(".project-titlebar, .calendar-titlebar");
+  if (!bar || event.button || event.target.closest("button") || app.classList.contains("is-maximized") || window.innerWidth < 768) return;
+  const frame = bar.parentElement;
+  const [startX = 0, startY = 0] = (frame.style.translate || "").split(" ").map(value => Number.parseFloat(value) || 0);
+  const box = bar.getBoundingClientRect();
+  const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
+  bar.setPointerCapture(event.pointerId);
+  const move = next => {
+    const dx = clamp(next.clientX - event.clientX, 120 - box.right, window.innerWidth - 120 - box.left);
+    const dy = clamp(next.clientY - event.clientY, 38 - box.top, window.innerHeight - 140 - box.top);
+    frame.style.translate = (startX + dx) + "px " + (startY + dy) + "px";
+  };
+  const stop = () => ["pointerup", "pointercancel"].forEach(type => { bar.removeEventListener("pointermove", move); bar.removeEventListener(type, stop); });
+  bar.addEventListener("pointermove", move);
+  bar.addEventListener("pointerup", stop);
+  bar.addEventListener("pointercancel", stop);
+});
+stagger($("#mobile-links"));
 observeTextSizeTargets();
 applySettings();
 render();

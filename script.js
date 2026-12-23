@@ -1,5 +1,11 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+// Browsers can block storage; settings then last for this visit only.
+const memory = {};
+const store = {
+  get(key) { try { return localStorage.getItem(key) ?? memory[key] ?? null; } catch { return memory[key] ?? null; } },
+  set(key, value) { memory[key] = value; try { localStorage.setItem(key, value); } catch { /* storage blocked */ } }
+};
 const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
 
 const icon = (name, size = 16, className = "") => '<svg class="i ' + className + '" width="' + size + '" height="' + size + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -53,7 +59,6 @@ const projects = [
 const projectIcons = ["candy","thermometer","flame","building-2","credit-card","wind","cat","scan-face","leaf","calculator","package","train-front"];
 projects.forEach((project, index) => { project.icon = projectIcons[index]; });
 
-// Solid white glyphs for the skill tiles. Anything not listed here uses a Lucide icon.
 const skillItems = [
   // [name, category, logo in assets/skills]
   // Broad skills with no logo of their own show a well-known tool for that work.
@@ -106,7 +111,7 @@ let skillPage = 0;
 let experienceFolder = "work";
 let selectedExperience = 0;
 let experienceQuery = "";
-let settingsSection = localStorage.getItem("portfolio-settings-tab") || "appearance";
+let settingsSection = store.get("portfolio-settings-tab") || "appearance";
 let toastTimer;
 let renderTimer = 0;
 let chatCloseTimer = 0;
@@ -193,6 +198,8 @@ function render(page = activePage()) {
     renderTimer = window.setTimeout(() => {
       renderTimer = 0;
       renderPage(page);
+      // Move keyboard and screen-reader users to the new page.
+      app.focus({preventScroll:true});
     }, 300);
     return;
   }
@@ -401,10 +408,10 @@ function applyWallpaper(id, animate = true) {
   }, 720);
 }
 function applySettings() {
-  const wallpaper = localStorage.getItem("portfolio-wallpaper") || "abstract";
+  const wallpaper = store.get("portfolio-wallpaper") || "abstract";
   if (document.body.dataset.wallpaper !== wallpaper || !$("#desktop-wallpaper .wallpaper-image.current")) applyWallpaper(wallpaper, false);
-  document.body.dataset.appearance = localStorage.getItem("portfolio-appearance") || "dark";
-  document.body.dataset.textSize = localStorage.getItem("portfolio-text-size") || "medium";
+  document.body.dataset.appearance = store.get("portfolio-appearance") || "dark";
+  document.body.dataset.textSize = store.get("portfolio-text-size") || "medium";
   document.body.style.setProperty("--portfolio-text-scale", String(textSizeScales[document.body.dataset.textSize] || 1));
   applyTextSize();
 }
@@ -414,7 +421,7 @@ function isTextElement(element) {
   return Array.from(element.childNodes).some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
 }
 function applyTextSize(animate = false) {
-  const size = localStorage.getItem("portfolio-text-size") || "medium";
+  const size = store.get("portfolio-text-size") || "medium";
   const scale = textSizeScales[size] || 1;
   document.body.dataset.textSize = size;
   document.body.style.setProperty("--portfolio-text-scale", String(scale));
@@ -470,13 +477,13 @@ function renderSettingsPanel(section) {
   const panel = $("#settings-panel");
   if (!panel) return;
   settingsSection = section;
-  localStorage.setItem("portfolio-settings-tab", section);
+  store.set("portfolio-settings-tab", section);
   $$('[data-settings-tab]').forEach(button => button.classList.toggle("active", button.dataset.settingsTab === section));
   const saved = document.body.dataset;
   const pressed = selected => (selected ? 'selected" aria-pressed="true"' : '" aria-pressed="false"');
   const layout = (title, label, help, content) => '<header><h1>' + title + '</h1></header><div class="settings-panel-body"><h3>' + label + '</h3><p>' + help + '</p>' + content + '</div>';
   if (section === "background") {
-    panel.innerHTML = layout("Background", "Desktop Wallpaper", "Select a high-resolution background for your desktop.", '<div class="wallpaper-grid">' + wallpapers.map(w => '<button class="wallpaper-choice ' + pressed(saved.wallpaper === w.id) + ' data-wallpaper-choice="' + w.id + '" style="background-image:url(\'' + w.image + '\')"><span>' + w.name + '</span></button>').join("") + '</div>');
+    panel.innerHTML = layout("Background", "Desktop Wallpaper", "Select a high-resolution background for your desktop.", '<div class="wallpaper-grid">' + wallpapers.map(w => '<button class="wallpaper-choice ' + pressed(saved.wallpaper === w.id) + ' data-wallpaper-choice="' + w.id + '" style="background-image:url(\'' + w.image.replace("wallpapers/", "wallpapers/thumbs/") + '\')"><span>' + w.name + '</span></button>').join("") + '</div>');
   } else if (section === "typography") {
     panel.innerHTML = layout("Typography", "Text Size", "Adjust the system-wide font size for better readability.", '<div class="text-size-card"><div class="text-size-options">' + [["small","Small"],["medium","Medium"],["large","Large"],["extra-large","Extra Large"]].map(([size, label]) => '<button class="text-size-choice size-' + size + ' ' + pressed(saved.textSize === size) + ' data-text-size="' + size + '"><strong>AA</strong><small>' + label + '</small></button>').join("") + '</div><div class="typography-sample"><span>"The quick brown fox jumps over the lazy dog."</span><small>Preview Text</small></div></div>');
   } else {
@@ -494,12 +501,14 @@ function botAnswer(question) {
   const q = question.toLowerCase();
   if (/project|github|built|portfolio/.test(q)) return "Sreeram's projects include analytics dashboards, climate and air quality exploration, wildfire and geospatial work, fraud detection, and computer vision. Open the Projects app to browse the repositories on GitHub.";
   if (/skill|technology|tool|stack/.test(q)) return "His skills include Python, Java, SQL, Power BI, DAX, Excel, Tableau, Pandas, NumPy, JavaScript, ETL, databases, AWS, OCI, Git, and machine learning.";
-  if (/experience|job|intern|apprentice/.test(q)) return "Sreeram worked as an AI & ML Intern at Kodacy and as a Java Full Stack Apprentice at LTIMindtree. The Experience app has his work, achievements, and education details.";
+  if (/experience|\bjob|\bwork(s|ed|ing)?\b(?! mode)|intern|apprentice/.test(q)) return "Sreeram worked as an AI & ML Intern at Kodacy and as a Java Full Stack Apprentice at LTIMindtree. The Experience app has his work, achievements, and education details.";
+  if (/certif/.test(q)) return "Sreeram holds the Google Data Analytics, IBM Data Science, AWS Cloud Solutions Architect, and Oracle Cloud Infrastructure Foundations certificates. Details are in the Experience app under Achievements.";
   if (/education|degree|college|srm|cgpa/.test(q)) return "He completed a B.Tech in Computer Science & Engineering with a specialization in Big Data Analytics at SRM Institute of Science and Technology. His CGPA was 9.01/10.";
-  if (/contact|email|linkedin|reach/.test(q)) return "Email Sreeram at sreeram2124@gmail.com or connect on LinkedIn at linkedin.com/in/m-sreeram-reddy-3820b1261. You can also book a meeting from the Calendar app.";
+  if (/contact|email|linkedin|reach|phone|hire/.test(q)) return "Email Sreeram at sreeram2124@gmail.com or connect on LinkedIn at linkedin.com/in/m-sreeram-reddy-3820b1261. You can also book a meeting from the Calendar app.";
   if (/available|location|remote|bengaluru|bangalore/.test(q)) return "Sreeram is based in Bengaluru, India and is open to on-site, hybrid, or remote opportunities.";
-  if (/resume|cv/.test(q)) return "Use the Resume button on the Home app to download Sreeram's resume.";
+  if (/resume|\bcv\b/.test(q)) return "Use the Resume button on the Home app to download Sreeram's resume.";
   if (/book|meeting|calendar/.test(q)) return "You can choose an available time through Cal.com or Calendly from the Calendar app.";
+  if (/^(hi|hello|hey)\b/.test(q)) return "Hello! Ask me about Sreeram's projects, skills, experience, or how to get in touch.";
   return "I can answer questions about Sreeram's projects, skills, experience, education, resume, location, or contact details. What would you like to know?";
 }
 function addChatMessage(text, type) {
@@ -629,12 +638,12 @@ document.addEventListener("click", event => {
   const settingsTab = event.target.closest("[data-settings-tab]");
   if (settingsTab && activePage() === "settings") { renderSettingsPanel(settingsTab.dataset.settingsTab); return; }
   const wallpaper = event.target.closest("[data-wallpaper-choice]");
-  if (wallpaper && activePage() === "settings") { localStorage.setItem("portfolio-wallpaper", wallpaper.dataset.wallpaperChoice); applyWallpaper(wallpaper.dataset.wallpaperChoice); renderSettingsPanel("background"); return; }
+  if (wallpaper && activePage() === "settings") { store.set("portfolio-wallpaper", wallpaper.dataset.wallpaperChoice); applyWallpaper(wallpaper.dataset.wallpaperChoice); renderSettingsPanel("background"); return; }
   const appearance = event.target.closest("[data-appearance-choice]");
-  if (appearance && activePage() === "settings") { localStorage.setItem("portfolio-appearance", appearance.dataset.appearanceChoice); applySettings(); renderSettingsPanel("appearance"); return; }
+  if (appearance && activePage() === "settings") { store.set("portfolio-appearance", appearance.dataset.appearanceChoice); applySettings(); renderSettingsPanel("appearance"); return; }
   const textSize = event.target.closest("button[data-text-size]");
   if (textSize && activePage() === "settings") {
-    localStorage.setItem("portfolio-text-size", textSize.dataset.textSize);
+    store.set("portfolio-text-size", textSize.dataset.textSize);
     $$('button[data-text-size]').forEach(button => { const selected = button.dataset.textSize === textSize.dataset.textSize; button.classList.toggle("selected", selected); button.setAttribute("aria-pressed", String(selected)); });
     applyTextSize(true);
     return;

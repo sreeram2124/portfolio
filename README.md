@@ -2,7 +2,7 @@
 
 Personal portfolio inspired by Sadhana's macOS-style portfolio, customized with Sreeram's projects, skills, experience, contact information, and meeting links.
 
-**Live site:** https://sreeram2124.github.io/portfolio/
+**Live site:** https://m-sreeram-reddy.vercel.app (mirror: https://sreeram2124.github.io/portfolio/)
 
 ## Features
 

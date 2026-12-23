@@ -27,10 +27,12 @@ jobs:
         uses: actions/checkout@v6
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Collect the published files
+        run: rsync -a --exclude=.git --exclude=_site --exclude-from=.vercelignore ./ _site/
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: _site
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
